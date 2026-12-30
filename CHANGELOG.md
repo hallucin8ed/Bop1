@@ -2,6 +2,14 @@
 
 Each release's notes come from its section here (`tools/release_notes.py`). The newest is first.
 
+## 1.0.90 — 2026-12-30
+
+BOP-1 1.0.0 with one addition, made in this copy of the project (it is not an official BOP-1 release).
+
+- **The companion:** a lesson page for a tablet (`web/companion`, on the site at `companion/`) can ask over USB what
+  the player has just done, and tick its own steps. The answer is read-only (`firmware/src/app/companion.c`): it is
+  sent only when it is asked for, and it changes nothing in the instrument.
+
 ## 1.0.0 — 2026-11-22
 
 - **Production ready:** 1.0 is the first release of BOP-1 marked as ready for everyday use. It includes the fixes

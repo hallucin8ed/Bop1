@@ -186,6 +186,8 @@ def main(pkg, version, out):
     if not (emu / "bop1.wasm").exists():
         raise SystemExit("no build/emu/bop1.wasm: run web/emu/build.sh (needs Emscripten)")
     shutil.copytree(emu, out / "emu")
+    (out / "companion").mkdir()
+    shutil.copy(SRC / "web" / "companion" / "index.html", out / "companion" / "index.html")
     (out / ".nojekyll").write_text("")
     print(f"site: {out}: index.html, install/ ({product}), manual/, print/, emu/, firmware/{name} ({len(raw)} B)")
 

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>BOP-1 synth course</title>
+<meta name="claude:search" content="An interactive companion for BOP-1 on the M-VAVE FM-1 synthesiser. Guides for all four doors, Play, Make, Lab and Games, explain what to do, how each game scores and what every control does, with missions checked on a working on-screen synth. Includes a beginner synth course with live pictures.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191414);--ink:light-dark(#1d1615,#f8efec);--soft:light-dark(#6a5b58,#bcaaa5);--line:light-dark(#e2d8d5,#40322f);--red:light-dark(#c8371f,#c23a22);--tint:light-dark(#fbeee9,#2a1f1c);--go:#ffc83d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Roboto,"Avenir Next",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;font-weight:600;color:inherit;background:none;border:2px solid var(--line);border-radius:10px;min-height:46px;padding:6px 18px;cursor:pointer}
+button:focus-visible,.hit:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+.main{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+h1,h2,p{margin:0}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{display:flex;align-items:baseline;gap:14px;padding:12px 20px 8px}h1{font-size:25px;line-height:1.05;font-weight:800}#prog{color:var(--soft);font-size:15px}
+#doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:2px 20px 10px}#doors button{padding:8px 6px;line-height:1.15;font-size:19px}#doors small{display:block;font-size:14px;font-weight:400}#doors [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#where{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:12px 20px 0;max-width:560px}#where button{border-radius:0;padding:6px 8px;line-height:1.2}#where button:first-child{border-radius:10px 0 0 10px;border-right:0}#where button:last-child{border-radius:0 10px 10px 0}#where [aria-pressed=true]{background:#2f7de1;border-color:#2f7de1;color:#fff}
+nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 20px 10px;border-bottom:1px solid var(--line)}
+nav button{flex:none;font-size:15px;padding:4px 13px;min-height:44px}nav button[aria-current=true]{background:var(--red);border-color:var(--red);color:#fff}nav .done::after{content:" \2713"}
+#wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:14px 20px 20px;max-width:1500px;margin:auto}
+@media(min-width:900px) and (orientation:landscape){#wrap{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:22px;align-items:start}#left{grid-column:1;grid-row:1}#right{grid-column:2;grid-row:1}}
+#right{display:grid;gap:10px}h2{font-size:clamp(25px,2.7vw,34px);line-height:1.08;font-weight:800}
+#idea{font-size:clamp(17px,1.5vw,19px);max-width:62ch}
+#pic{width:100%;height:clamp(150px,25vh,230px);display:block;border-radius:12px;background:#0e1028}
+#go2{background:var(--go);border-color:var(--go);color:#1d1615;font-size:19px;min-height:56px}
+#pic.tall{height:clamp(200px,33vh,300px)}dl{margin:0;display:grid;gap:6px}dl div{display:grid;grid-template-columns:8.2em 1fr;gap:10px;border-top:1px solid var(--line);padding-top:6px}dt{font-weight:700}dd{margin:0}dl:empty{display:none}#left dl{max-width:calc(76vh*1000/640);margin:6px auto 0}@media(max-width:480px){dl div{grid-template-columns:1fr;gap:0}#doors small{display:none}#doors button{font-size:16px}}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:7px 10px;border-radius:10px;color:var(--soft)}
+li::before{content:"";width:20px;height:20px;margin-top:3px;border:2px solid var(--line);border-radius:50%}
+li.now{background:var(--tint);color:var(--ink);font-weight:600}li.now::before{border-color:var(--red)}
+li.ok::before{content:"\2713";border-color:var(--red);background:var(--red);color:#fff;font-size:13px;line-height:17px;text-align:center}
+#usb{border:2px solid #2f7de1;border-radius:12px;padding:12px 14px;display:grid;gap:10px;justify-items:start}body.real li{cursor:pointer}body.real li.now::after{content:"Tap here when you’ve done it";grid-column:2;font-weight:400;font-size:15px;color:var(--soft)}body.auto li.now::after{content:"Watching your synth…"}
+li small{display:block;font-weight:400;font-size:15px;color:var(--ink)}li:not(.ok) small{display:none}
+#real{background:var(--tint);border-radius:12px;padding:14px 16px}#real h3{margin:0 0 6px;font-size:20px;line-height:1.15}#real p{margin:0 0 8px}
+.ctl{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<header><h1>BOP-1 synth course</h1><span id="prog"></span></header>
+<div id="doors" role="group" aria-label="Doors"></div>
+<nav id="nav" aria-label="Guides"></nav>
+<div id="where" role="group" aria-label="Where are you playing?"><button data-r="0">On this tablet</button><button data-r="1">On my real BOP-1</button></div>
+<div id="wrap">
+<section id="right"><h2 id="title"></h2><p id="idea"></p><canvas id="pic" role="img" aria-label="A live picture of the sound"></canvas><button id="go2">Switch on the synth</button><dl id="tips"></dl><div id="usb" hidden><p id="ust" aria-live="polite"></p><button id="ucon">Connect with a cable</button></div><ol id="steps"></ol>
+<div id="real" hidden><h3 id="rh"></h3><div id="how"></div><div class="ctl"><button class="main" id="did">I did it</button><button id="back">Back to the tablet</button></div></div></section>
+<style>
+#dev{position:relative;width:100%;aspect-ratio:1000/640;user-select:none;-webkit-user-select:none;max-width:calc(76vh*1000/640);margin:auto}
+#dev svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#dev text{font-family:Roboto,system-ui,sans-serif;font-weight:600;text-anchor:middle;fill:#fff}
+#scr{position:absolute;left:31.8%;top:9.6875%;width:20%;height:31.25%;background:#000;border-radius:3px}
+.hit{position:absolute;touch-action:none;cursor:pointer;border-radius:10px}
+.f{fill:#fff6f0;stroke:#7c1f0d;stroke-width:1.5}.bk .f{fill:#f3d9cf}.key text{fill:#5b3a32!important;font-size:16px;font-weight:800!important}
+.key.lit .f{fill:#ffb59a}.key.down .f{fill:#2f7de1}.btn rect{fill:#96260f;stroke:#6f1c0c;stroke-width:2}.btn.lit rect{fill:#e8a08d}.btn.lit text{fill:#3a0f06!important}.btn.down rect{fill:#2f7de1}
+.kn circle{fill:#2a1512;stroke:#7c1f0d;stroke-width:3}
+.hi circle,.hi .f,.btn.hi rect{stroke:var(--go);stroke-width:7;animation:p 1s infinite alternate}@keyframes p{to{stroke-width:3}}
+#on{position:absolute;inset:0;display:grid;place-items:center;background:#1d161599;border-radius:4.3%/6.7%}#on button{background:var(--go);border-color:var(--go);color:#1d1615;font-size:22px;min-height:64px;padding:10px 30px}
+#info{margin:10px auto 0;min-height:3.9em;max-width:70ch;padding:0 4px}#info b{font-size:19px}
+#all{background:var(--tint);padding:22px 20px 26px;margin-bottom:18px}#all h2,#all dl{max-width:1460px;margin-inline:auto}#all h2{margin-bottom:12px}@media(min-width:760px){#all dl{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}}
+footer{padding:0 20px 24px;font-size:14px;color:var(--soft)}footer a{color:inherit}
+</style>
+<section id="left"><div id="dev"><svg id="panel" viewBox="0 0 1000 640" aria-hidden="true"></svg><canvas id="scr" width="240" height="240" aria-label="The BOP-1 screen"></canvas><div id="hits"></div><div id="on"><button id="go">Switch on</button></div></div>
+<p id="info" aria-live="polite"><b>Tap or turn anything</b><br>What it does shows here. Drag a knob up or down to turn it.</p><button id="lab" hidden></button></section>
+</div>
+<section id="all" hidden><h2></h2><dl></dl></section>
+<footer>The sound and the small screen are BOP-1’s own program, by <a href="https://github.com/devrvega/BOP-1">devrvega</a>, built on Felucca. Free software (GPL-3.0). The changes made for this course are inside the page’s source.</footer>
+<script type="text/plain" id="gpl-changes">
+/*C_SOURCE*/
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const WASM="/*WASM*/";
+// what BOP-1's Lab shows on each page: [setting number, name]
+const PG=[['SEL','Oscillators',[0,1,2,4]],['SEL','Oscillators 2',[5,3,22,26]],['SEQ','Filter',[6,7,8,9]],['SEQ','Filter 2',[10,9,6,7]],['ENV','Envelope',[11,12,13,14]],['LFO','LFO',[15,16,17,18]],['ARP','Arpeggiator',[19,20,21,22]],['FX','Effects',[100,101,24,25]]];
+const INFO={0:['Wave','The shape of the first oscillator’s wiggle. Smooth shapes sound soft, sharp shapes sound buzzy.'],1:['Wave 2','The shape of the second oscillator. You only hear it when Mix is turned up.'],2:['Tune 2','Moves the second oscillator higher or lower, one key at a time.'],3:['Detune','Pulls the two oscillators very slightly out of tune, so they rub together and sound fat.'],4:['Mix','How much of each oscillator you hear. Left is only 1, right is only 2.'],5:['Sub','Adds a deep extra note, one octave below. Great for bass.'],6:['Cutoff','The filter’s doorway. Turn it down and the bright, fizzy part is shut out.'],7:['Resonance','Makes the sound louder right at the cutoff, so it whistles and squeaks.'],8:['Type','Low pass keeps the deep part. High pass keeps the fizzy part. Band pass keeps a slice in the middle.'],9:['Env amt','Lets the envelope open the filter on every note. It makes a “wow”.'],10:['Key track','Opens the filter more for higher notes, so they stay bright.'],11:['Attack','How long a note takes to get to full volume.'],12:['Decay','How quickly it falls after the loudest moment.'],13:['Sustain','How loud it stays while you hold the key.'],14:['Release','How long it takes to fade after you let go.'],15:['LFO wave','The shape of the wobble. Sine is smooth, square jumps between two places.'],16:['Rate','How fast the wobble goes.'],17:['Depth','How big the wobble is. At 0 there is none.'],18:['Target','What gets wobbled: pitch, filter or volume.'],19:['Arp','The order your held notes are played in: up, down, both or random.'],20:['Arp rate','How fast it steps from note to note.'],21:['Octaves','How far up the keyboard the pattern climbs before it repeats.'],22:['Glide','Slides from one note to the next, not a jump.'],24:['Reverb','The size of the room the sound is in.'],25:['Robot','Crushes the sound into rough steps, like an old game.'],26:['Level','How loud this sound is.'],100:['Echo time','How long before each echo comes back.'],101:['Repeats','How many times the echo comes back.']};
+const BI={SEL:'Oscillators. Where the sound starts. Press again for a second page.',SEQ:'Filter. Makes the sound darker or brighter. Press again for a second page.',ENV:'Envelope. How a note starts, holds and stops.',LFO:'LFO. A slow, repeating wobble that turns a knob for you.',ARP:'Arpeggiator. Plays the keys you hold one after another.',FX:'Effects. Echo, reverb and robot, added at the very end.',GLO:'In the Lab it swaps the keys between Piano (every note) and Scale (only notes that fit).',EDIT:'Undo. Hold it down to get the friend’s own sound back.',HOME:'Opens the four doors: Play, Make, Lab and Games.',SAVE:'In the Lab, keeps your sound in My Friends so you can use it in your songs.',PLAY:'Starts and stops the song.',REC:'Records what you play, in Play and Make.','OCT-':'Moves the keys down an octave, so everything is lower.','OCT+':'Moves the keys up an octave, so everything is higher.'};
+const KI={MASTER:'The main volume.',SELECT:'The speed of the song and the arpeggiator.',PRESETS:'Picks a friend: a ready-made sound to start from.',ALGORITHM:'Picks which layer you are changing: Tune, Bass or Sparkle.'};
+const F={bloop:[0,'Bloop','sky blue'],zig:[2,'Zig','orange'],twinkle:[5,'Twinkle','yellow']};
+// lessons. c: the control to use, p: its page (a button opens it), ok: checked from the synth's real settings
+const K=(k,p,t,ok,w)=>({k,p,t,ok,w}),B=(b,t,ok,w)=>({b,t,ok,w}),N=(t,ok,w)=>({n:1,t,ok,w});
+const L=[
+{t:'The sound’s journey',f:'bloop',pic:'flow',i:'Every sound in a synth goes on a journey. The oscillators make it, the filter shapes it, the amp makes it loud, and effects finish it off. The envelope and LFO move things along the way.',s:[
+ N('Hold down any long key and watch the picture.',s=>s.held&&s.note,'That’s an oscillator, filter and amp all working together.'),
+ B('SEQ','Press SEQ to visit the filter.',s=>s.pg===2||s.pg===3,'The four knobs on the right now belong to the filter.'),
+ B('ENV','Press ENV to visit the envelope.',s=>s.pg===4,'Same knobs, new jobs.'),
+ B('SEL','Press SEL to go back to the start, the oscillators.',s=>s.pg===0,'A button picks the place. The knobs change what’s there.')],
+ r:'Press <b>SEL</b>, <b>SEQ</b>, <b>ENV</b>, <b>LFO</b>, <b>ARP</b> and <b>FX</b> in turn. Read the names under the four little dials on the screen each time.'},
+{t:'Wave shapes',f:'bloop',pic:'wave',i:'Sound is a wiggle in the air. The oscillator makes the wiggle, and its shape decides what it sounds like. The bars show what’s hidden inside: every extra bar is another, higher sound mixed in.',s:[
+ N('Play a key. This is a sine wave, the smoothest sound there is.',s=>s.held&&s.note,'One bar. A sine has nothing extra in it.'),
+ K(0,0,'Turn knob 1 (Wave) to Saw, then play.',s=>s.v[0]>=47&&s.v[0]<=53&&s.heard,'Sharp and buzzy, with lots of bars.'),
+ K(0,0,'Turn it on to Square, then play.',s=>s.v[0]>=72&&s.v[0]<=78&&s.heard,'Hollow, like an old video game. It skips every other bar.'),
+ K(0,0,'Turn it all the way to Noise, then play.',s=>s.v[0]>=97&&s.heard,'No pattern at all. Good for wind, waves and drums.')],
+ r:'Press <b>SEL</b>. Turn knob 1 slowly from Sine to Noise while you hold a key. Which shape is your favourite?'},
+{t:'Two oscillators',f:'bloop',pic:'two',i:'One oscillator can sound thin. Mix in a second one and you can build something bigger. The two coloured waves add together to make the white one.',s:[
+ K(4,0,'Turn knob 4 (Mix) to about the middle, near 50.',s=>s.v[4]>=40&&s.v[4]<=60,'Now you hear both.'),
+ K(2,0,'Turn knob 3 (Tune 2) to +7, then play.',s=>s.v[2]===31&&s.heard,'Seven keys apart is called a fifth. It sounds strong and open.'),
+ K(2,0,'Turn knob 3 back to 0.',s=>s.v[2]===24,'The same note again.'),
+ K(3,1,'Press SEL again for its second page. Turn knob 2 (Detune) up to 20 or more, then play.',s=>s.v[3]>=20&&s.heard,'Hear it slowly swell? The two waves drift in and out of step.')],
+ r:'Press <b>SEL</b>. Turn knob 4 (Mix) to 50. Press <b>SEL</b> again and turn knob 2 (Detune) up and down while you hold a long note.'},
+{t:'Filter: cutoff',f:'zig',pic:'filter',i:'A filter lets some of the sound through and stops the rest. The bars are the sound, low on the left and high on the right. The yellow line is the filter. Anything outside it gets quieter.',s:[
+ K(6,2,'Hold a key and turn knob 1 (Cutoff) down below 100 Hz.',s=>s.v[6]<=15&&s.heard,'Like hearing music through a wall. Only the deep part is left.'),
+ K(6,2,'Now turn it up past 5 kHz and play.',s=>s.v[6]>=81&&s.heard,'The door’s open, so all the fizz comes back.'),
+ K(6,2,'Turn Cutoff down below 400 Hz, so it’s dark again.',s=>s.v[6]<=38,'Ready for a trick.'),
+ K(9,2,'Turn knob 4 (Env amt) up past 80, then play a few notes.',s=>s.v[9]>=80&&s.heard,'The filter opens by itself on each note. Wow!')],
+ r:'Press <b>SEQ</b>. Hold a low key and turn knob 1 slowly all the way down and back up. This is the most used knob on any synth.'},
+{t:'Filter: squeaks',f:'zig',pic:'filter',i:'Resonance makes a peak right at the edge of the filter. It picks out one part of the sound and shouts it. Move the cutoff and the peak moves too.',s:[
+ K(7,2,'Turn knob 2 (Resonance) up past 65.',s=>s.v[7]>=65,'See the peak grow on the yellow line.'),
+ K(6,2,'Hold a key and turn knob 1 (Cutoff) down below 200 Hz.',s=>s.v[6]<=26&&s.heard,'The whistle slides down.'),
+ K(6,2,'Now sweep it up past 4 kHz.',s=>s.v[6]>=77&&s.heard,'That sweep is in thousands of dance tunes.'),
+ K(8,2,'Turn knob 3 (Type) to High pass, then play.',s=>s.v[8]===2&&s.heard,'Backwards! The deep part is gone and it sounds thin and tinny.')],
+ r:'Press <b>SEQ</b>. Turn knob 2 (Resonance) to about 70, then sweep knob 1 (Cutoff) while you hold a key.'},
+{t:'Envelope: start and end',f:'bloop',pic:'env',i:'Think of a drum and a violin. A drum is loud at once, a violin can creep in. The envelope decides how a note starts and how it stops. The dot shows how loud the note is right now.',s:[
+ K(11,4,'Turn knob 1 (Attack) up past 500 ms, half a second, then hold a key.',s=>s.v[11]>=80&&s.heard,'It fades in, like a violin.'),
+ K(11,4,'Turn Attack back down to 2 ms or less.',s=>s.v[11]<=11,'Instant again, like a piano.'),
+ K(14,4,'Turn knob 4 (Release) up past 1 second. Play a key and let go.',s=>s.v[14]>=74&&s.heard,'It keeps ringing after you stop, like a big bell.')],
+ r:'Press <b>ENV</b>. Turn knob 1 and knob 4 a long way up and play slowly. Then turn both down and play fast.'},
+{t:'Envelope: the middle',f:'bloop',pic:'env',i:'After the loud start, a note falls (Decay) to a steady level (Sustain) and stays there until you let go. Sustain is how loud. The other three are how long.',s:[
+ K(13,4,'Turn knob 3 (Sustain) down to 5 or less, then hold a key.',s=>s.v[13]<=5&&s.heard,'It fades away even though you’re still holding it.'),
+ K(12,4,'Turn knob 2 (Decay) down below 100 ms, then play.',s=>s.v[12]<=30&&s.heard,'A short pluck, like a plucked string.'),
+ K(13,4,'Turn Sustain all the way back up past 90.',s=>s.v[13]>=90&&s.heard,'Now it holds, like an organ.')],
+ r:'Press <b>ENV</b>. Can you make a tiny “plip”? Then can you make a sound that holds steady, like an organ?'},
+{t:'LFO: the wobble',f:'zig',pic:'lfo',i:'An LFO is another wave, but far too slow to hear. It works like an invisible hand, turning a knob up and down for you. You choose which knob.',s:[
+ K(17,5,'Turn knob 3 (Depth) up past 50, then hold a key.',s=>s.v[17]>=50&&s.heard,'The pitch goes up and down, like a siren.'),
+ K(16,5,'Turn knob 2 (Rate) up past 3 Hz, then hold a key.',s=>s.v[16]>=72&&s.heard,'3 Hz means three wobbles every second.'),
+ K(18,5,'Turn knob 4 (Target) to Filter, then hold a key.',s=>s.v[18]===1&&s.heard,'Now it’s turning the cutoff knob: wah wah wah.'),
+ K(18,5,'Turn Target to Volume, then hold a key.',s=>s.v[18]===2&&s.heard,'Louder, quieter, louder, quieter.')],
+ r:'Press <b>LFO</b>. Turn Depth up, then try all three targets. Which one sounds like a helicopter?'},
+{t:'Arpeggiator',f:'bloop',pic:'arp',i:'Hold a few keys and the arpeggiator plays them for you, one at a time, over and over. A slow player can sound super fast.',s:[
+ K(19,6,'Turn knob 1 (Arp) to Up.',s=>s.v[19]===1,'Ready. It needs some keys to play with.'),
+ N('Hold down three long keys at once. C, E and G sound good.',s=>s.count>=3,'It climbs from the lowest to the highest.'),
+ K(21,6,'Turn knob 3 (Octaves) to 2 or 3, then hold three keys.',s=>s.v[21]>=2&&s.count>=3,'It climbs higher before starting again.'),
+ K(20,6,'Turn knob 2 (Arp rate) to 1/32, then hold three keys.',s=>s.v[20]===3&&s.count>=3,'That’s how old games made chords.')],
+ r:'Press <b>ARP</b>. Turn knob 1 to Up, hold three keys, then turn <b>SELECT</b> to change the speed.'},
+{t:'Effects',f:'bloop',pic:'fx',i:'Effects come last. Echo repeats the sound, reverb puts it in a room, and Robot breaks it into rough little steps.',s:[
+ K(101,7,'Turn knob 2 (Repeats) up past 60, then tap a key once.',s=>s.v[101]>=60&&s.heard,'Each echo is a bit quieter than the one before.'),
+ K(100,7,'Turn knob 1 (Echo time) up past 85, then tap a key.',s=>s.v[100]>=85&&s.heard,'Further apart, like shouting across a canyon.'),
+ K(24,7,'Turn knob 3 (Reverb) up past 70, then tap a key.',s=>s.v[24]>=70&&s.heard,'Now you’re in a cave.'),
+ K(25,7,'Turn knob 4 (Robot) up past 50, then play.',s=>s.v[25]>=50&&s.heard,'Crunchy. The smooth wave has turned into steps.')],
+ r:'Press <b>FX</b>. Make the biggest cave you can, then play one very short note and listen to it fade.'},
+{t:'Build a bass',f:'zig',pic:'wave',i:'Time to use it all. A good bass is deep, dark and starts at once. Every step here is something you’ve already learned.',s:[
+ B('OCT-','Press OCT− to go down an octave.',s=>s.v[103]<=-1,'Low notes for a bass.'),
+ K(5,1,'Add weight: turn Sub up past 60. It’s on the second SEL page, knob 1.',s=>s.v[5]>=60,'An extra note, one octave lower.'),
+ K(6,2,'Take the fizz off: turn Cutoff down below 350 Hz.',s=>s.v[6]<=36,'Dark and round.'),
+ K(11,4,'Make sure Attack is 2 ms or less, then play a low key.',s=>s.v[11]<=11&&s.heard,'You built a bass.')],
+ r:'Build the same bass on your synth. When you like it, press <b>SAVE</b> and pick a long key to keep it in My Friends.'},
+{t:'Build a laser',f:'bloop',pic:'lfo',i:'A laser is a note that swoops very fast, over and over, in a big empty space.',s:[
+ K(17,5,'Make a big swoop: turn LFO Depth up past 80.',s=>s.v[17]>=80,'A huge change in pitch.'),
+ K(16,5,'Make it fast: turn Rate up past 5 Hz.',s=>s.v[16]>=82,'Pew pew pew.'),
+ K(0,0,'Make it sharp: turn Wave to Square.',s=>s.v[0]>=72&&s.v[0]<=78,'More buzz.'),
+ K(24,7,'Put it in space: turn Reverb up past 50, then play.',s=>s.v[24]>=50&&s.heard,'You built a laser.')],
+ r:'Build your laser on the synth, then change one thing to make it your own. Keep it with <b>SAVE</b>.'},
+{t:'Build a space sound',f:'zig',pic:'env',i:'Film makers love this one: a slow, wide, dreamy sound called a pad. It fades in, floats and fades out.',s:[
+ K(11,4,'Fade in: turn Attack up past 500 ms.',s=>s.v[11]>=80,'No sharp start.'),
+ K(14,4,'Fade out: turn Release up past 1 second.',s=>s.v[14]>=74,'It floats away.'),
+ K(6,2,'Soften it: turn Cutoff down below 600 Hz.',s=>s.v[6]<=45,'Less fizz.'),
+ K(24,7,'Turn Reverb up past 60, then hold two or three keys.',s=>s.v[24]>=60&&s.count>=2,'You built a pad.')],
+ r:'Build the pad on your synth. Hold two or three keys, wait for it to arrive, then let go and listen.'},
+{t:'Explore',free:1,f:'bloop',pic:'auto',i:'Everything works here, just like the real one, in all four doors. Press or turn anything and read what it does under the synth. The picture follows whichever page you’re on.',s:[]}];
+
+const WK=[0,2,4,6,7,9,11,12,14,16,18,19,21,23,24,26],BK=[1,3,5,8,10,13,15,17,20,22,25];
+// ---- the doors. Each guide: t name, i what it is about, b [heading, text], s missions, r on the real synth
+const T=(t,h,ok,w)=>({h,t,ok,w}),lk=n=>'k'+WK[n-1],sk=n=>'k'+BK[n-1],bit=(m,...a)=>a.every(n=>m>>(n-1)&1),X=n=>S.x[n];
+const DOORS=[
+{n:'Play',sub:'Jam with a band'},{n:'Make',sub:'Build your own song'},{n:'Lab',sub:'Design sounds'},{n:'Games',sub:'Win stars'}];
+const first=L.length; // the lessons above keep their numbers, so saved ticks still fit
+const go=[0,0,0,0];
+const add=(d,o)=>{o.d=d;L.push(o);return L.length-1};
+const PL=[],MK=[],LB=[],GA=[];
+
+PL.push(add(0,{t:'What to do in Play',all:1,pic:'screen',i:'A band is already playing a song. You’re the singer. Your job is to join in, then change things until you love how it sounds.',
+b:[['How do I win?','You don’t. Play is for messing about. There are no wrong notes, because every long key fits the song.'],['What am I looking at?','The big friend in the middle is you. The bass friend is on the left and the sparkle friend is on the right. The floor lights up with the drums.'],['Ready to move on when','You can change the friend, change the song and record a loop. Then try Make.']],
+s:[T('Play five long keys, one at a time. Watch the big friend sing.',[],s=>s.longs>=5,'Every one of them fits.'),
+T('Tap four different short keys. They’re drums and funny sounds.',[],s=>s.shorts>=4,'A tile lights up on the floor for each one.'),
+T('Some long keys light up by themselves. That’s the tune. Catch four of them while they’re lit.',[],s=>s.caught>=4,'You’re playing along with the band.')],
+r:'Press <b>HOME</b>, then the <b>1st long key</b> twice. Play along with the lit keys for one whole song.'}));
+PL.push(add(0,{t:'Change your friend',pic:'screen',i:'Every friend is a sound, and its body shows you what the sound is doing. Spiky friends sound buzzy. Round friends sound soft.',
+b:[['Your job','Try every knob and find a friend you really like.'],['Look for','Its shape, how wide its mouth is, how much it wobbles, and where it’s standing.']],
+s:[T('Turn ALGORITHM to meet a new friend.',['ALGORITHM'],s=>s.ch(0),'There are eight to find, plus any you make in the Lab.'),
+T('Turn knob 1 (Shape) a long way, and play a long key.',['K1'],s=>s.dv(0)>=25&&s.longs,'Its body changes, and so does its voice.'),
+T('Turn knob 2 (Bright) down low, then play.',['K2'],s=>s.v[6]<=30&&s.longs,'Mouth shut: mmm. Mouth open: aah.'),
+T('Turn knob 3 (Wobble) up high, then play.',['K3'],s=>s.v[17]>=60&&s.longs,'Now it’s shaking.'),
+T('Turn knob 4 (Echo) all the way up, then play one key.',['K4'],s=>s.v[23]>=90&&s.longs,'You went from a bedroom, past a cave and a canyon, to outer space.'),
+T('Press ENV and play. Then press it again.',['ENV'],s=>s.taps('ENV')>=2,'It swaps between short, medium and long notes.')],
+r:'Find the friend you like best with <b>ALGORITHM</b>. Then change its four knobs until it’s yours.'}));
+PL.push(add(0,{t:'Change the song',pic:'screen',i:'You’re the boss of the band too. You can change the kind of music, how fast it goes and who’s playing.',
+b:[['Your job','Find a style you like, then set the speed so you can keep up.'],['Oops?','Tap EDIT to undo the last big change.']],
+s:[T('Turn PRESETS to change the style.',['PRESETS'],s=>s.ch(1),'Bounce, March, Robot, Space, Lullaby, Dino Stomp, Jungle Party and Disco.'),
+T('Turn SELECT to change the speed.',['SELECT'],s=>Math.abs(s.dx(2))>=10,'Turtle is slow. Rabbit is fast.'),
+T('Press SEQ to send the drums away. Press it again to bring them back.',['SEQ'],s=>s.taps('SEQ')>=2,'Hear how empty it feels without them?'),
+T('Press ARP to send the sparkle away, and again to bring it back.',['ARP'],s=>s.taps('ARP')>=2,'With sparkle on, holding a few keys makes them run up and down.'),
+T('Tap FX for a Surprise.',['FX'],s=>s.ch(32),'A brand new song in the same style. Tap it as often as you like.')],
+r:'Go round all eight styles with <b>PRESETS</b>. Which one is the best for dancing?'}));
+PL.push(add(0,{t:'Magic tricks',pic:'tricks',i:'Hold FX like a magic wand and press one of the first eight long keys. The trick lasts as long as you hold it.',
+b:[['Your job','Learn what each trick does, then use one at just the right moment in the song.'],['Good to know','Tap FX quickly and you get a new song. Hold it down for a trick.']],
+s:[T('Hold FX, then hold the 1st long key as well. That’s chipmunk.',['FX',lk(1)],s=>X(7)===1,'Squeaky!'),
+T('Now hold FX and the 2nd long key: giant.',['FX',lk(2)],s=>X(7)===2,'Big and deep.'),
+T('Try three more tricks. Hold FX and pick from keys 3 to 8.',['FX',lk(3),lk(4),lk(5),lk(6),lk(7),lk(8)],s=>s.tricks>=3,'Rise and drop are the ones DJs use.')],
+r:'Hold <b>FX</b> with one hand and try all eight long keys with the other. Use <b>drop</b> just before the best bit.'}));
+PL.push(add(0,{t:'Loop me',pic:'screen',i:'Record something short and BOP-1 plays it round and round. Then you can play something else on top of yourself.',
+b:[['Your job','Make a loop you’d want to hear ten times.'],['Good to know','A loop is two bars long, which is a count of eight. Fewer notes usually sound better.'],['Start again','Hold EDIT for two seconds to wipe your loop.']],
+s:[T('Press REC. A red dot shows it’s listening.',['REC'],s=>X(5)>0,'Everything you play now goes in the loop.'),
+T('Play a few keys while the dot is on.',[],s=>s.longs+s.shorts>=3,'It’s already coming back round.'),
+T('Press REC again to stop recording.',['REC'],s=>X(5)===0,'Your loop keeps going.'),
+T('Play something new over the top.',[],s=>s.longs+s.shorts>=4,'You’re a duet with yourself.')],
+r:'Record a loop of just drums with the short keys. Then sing over it with the long keys.'}));
+PL.push(add(0,{t:'Keep a song',pic:'keep',i:'When a song sounds great, keep it. There are eight places, one for each of the first eight long keys.',
+b:[['Your job','Keep one song you’re proud of, to play to someone later.'],['Watch out','Keeping a song in a place that’s already used swaps the old one out.'],['Good to know','Songs kept on this tablet are only for practice. Keep the real ones on your synth.']],
+s:[T('Press SAVE to see the eight places.',['SAVE'],s=>X(8)===1,'Used places show their friend’s picture.'),
+T('Press one of the first eight long keys to keep it there.',[1,2,3,4,5,6,7,8].map(lk),s=>s.ch(54),'Kept!'),
+T('To open one later, press SAVE and turn ALGORITHM. Try it now.',['SAVE','ALGORITHM'],s=>X(8)===2,'Now a long key opens that song. HOME closes the screen.')],
+r:'Press <b>SAVE</b> and keep your best song. Remember which key you used.'}));
+
+MK.push(add(1,{t:'What to do in Make',all:1,pic:'screen',i:'In Make you build a song yourself, one piece at a time. It takes the song from Play and lets you change every part of it.',
+b:[['Your job','Do these in order: a beat, a bass line, a tune, some sparkle, then put the parts together into a song.'],['Four layers','Beats, Bass, Tune and Sparkle. You work on one at a time while the others keep playing.'],['Four parts','A, B, C and D. Each is one bar, which is a count of four. A song is parts joined up, like A A B A.'],['Finished when','You have two parts that sound different, joined into a song and saved.']],
+s:[T('Turn ALGORITHM one click at a time and visit all four layers.',['ALGORITHM'],s=>s.layers>=4,'The picture at the top left shows which one you’re on.'),
+T('Press SEL to make this layer quiet. Press it again to bring it back.',['SEL'],s=>s.taps('SEL')>=2,'A good way to hear what each layer is doing.'),
+T('Press PLAY to stop the music, then again to start it.',['PLAY'],s=>s.taps('PLAY')>=2,'You’ll want it playing while you build.')],
+r:'Press <b>HOME</b>, then the <b>2nd long key</b> twice. Turn <b>ALGORITHM</b> and say each layer’s name out loud.'}));
+MK.push(add(1,{t:'1. Make a beat',pic:'beat',i:'A bar has sixteen steps, and the sixteen long keys are those steps. Lit keys make a sound. Pick a drum with a short key, then choose its steps.',
+b:[['Your job','Copy this beat first. It’s in thousands of songs. Then change it and make your own.']],
+s:[T('Turn ALGORITHM until you’re on Beats.',['ALGORITHM'],s=>X(10)===0,'The long keys are now steps, not notes.'),
+T('Hold EDIT for two seconds, until the ring fills up, to clear the old beat.',['EDIT'],s=>X(10)===0&&X(37)===0,'An empty bar. Tap EDIT if you want the old one back.'),
+T('Tap the 1st short key to pick the kick. Then press long keys 1, 5, 9 and 13.',s=>X(11)?[sk(1)]:[1,5,9,13].filter(n=>!bit(X(27),n)).map(lk),s=>bit(X(27),1,5,9,13),'Boom, boom, boom, boom.'),
+T('Tap the 2nd short key for the snare. Then press long keys 5 and 13.',s=>X(11)!==1?[sk(2)]:[5,13].filter(n=>!bit(X(28),n)).map(lk),s=>bit(X(28),5,13),'Boom, clack, boom, clack.'),
+T('Tap the 4th short key for the hat. Then press 1, 3, 5, 7, 9, 11, 13 and 15.',s=>X(11)!==3?[sk(4)]:[1,3,5,7,9,11,13,15].filter(n=>!bit(X(29),n)).map(lk),s=>bit(X(29),1,3,5,7,9,11,13,15),'That’s a proper beat.'),
+T('Make one step louder: hold ENV and press a step you’ve used.',['ENV',lk(1)],s=>s.cx(30),'Loud steps make a beat feel alive.')],
+r:'Make the same beat, then move just one kick. Does it still make you nod your head? Turn <b>knob 3</b> for swing.'}));
+MK.push(add(1,{t:'2. Add a bass line',pic:'screen',i:'The bass is the deep, low part. It joins the drums to the tune. It works best simple.',
+b:[['Your job','Record four or more low notes that fit with the kick drum.'],['Good to know','BOP-1 moves your notes into time for you, so don’t worry about being perfect.']],
+s:[T('Turn ALGORITHM until you’re on Bass.',['ALGORITHM'],s=>X(10)===1,'The long keys are notes again.'),
+T('Hold EDIT for two seconds to clear the old bass line.',['EDIT'],s=>X(10)===1&&X(31)===0,'A clean start.'),
+T('Press REC.',['REC'],s=>X(5)>0,'It’s listening.'),
+T('Play at least four notes near the left end, along with the drums.',[],s=>s.longs>=4,'Lower keys are on the left.'),
+T('Press REC to stop.',['REC'],s=>X(5)===0,'Your bass line plays every time round.')],
+r:'Record a bass line using only <b>two different notes</b>. It often sounds better than using lots.'}));
+MK.push(add(1,{t:'3. Write a tune',pic:'screen',i:'This time, don’t play in time at all. Place each note on a step, like putting beads on a string.',
+b:[['Your job','Make a short tune you can hum. Leave some gaps, because tunes need to breathe.'],['Change a note','Hold its step and turn knob 1 to move it up or down. Turn knob 2 to make it longer.']],
+s:[T('Turn ALGORITHM until you’re on Tune.',['ALGORITHM'],s=>X(10)===2,'This is the friend from Play.'),
+T('Hold EDIT for two seconds to clear the old tune.',['EDIT'],s=>X(10)===2&&X(31)===0,'Ready.'),
+T('Press a long key with a note you like.',[],s=>s.longs>=1,'BOP-1 remembers that note.'),
+T('Press SEQ. The long keys turn into steps.',['SEQ'],s=>X(13)===1,'SEQ again turns them back into notes.'),
+T('Tap four different steps to put your note there.',[1,4,7,11].map(lk),s=>X(31)>=4,'Tap a lit step to take it away.'),
+T('Hold down a step with a note on it, and turn knob 1.',['K1'],s=>s.heldTurn('K1'),'That note moves up or down. Do it to a few and you have a tune.'),
+T('Press SEQ to get the notes back.',['SEQ'],s=>X(13)===0,'Now you can play along with it.')],
+r:'Write a tune with five notes and at least three gaps. Hum it to someone.'}));
+MK.push(add(1,{t:'4. Add sparkle',pic:'screen',i:'Sparkle is the twinkly part on top, like fairy lights on a tree. If you run out of ideas anywhere in Make, ask BOP-1 for help.',
+b:[['Your job','Find a sparkle that doesn’t get in the way of your tune.'],['Good to know','FX gives a new idea for the layer you’re on. It doesn’t touch the others.']],
+s:[T('Turn ALGORITHM until you’re on Sparkle.',['ALGORITHM'],s=>X(10)===3,'Listen for the high, quick notes.'),
+T('Tap FX for a new idea.',['FX'],s=>s.ch(33),'The dice picked something new.'),
+T('Tap FX three more times and stop on one you like.',['FX'],s=>s.taps('FX')>=3,'Choosing is part of making music.'),
+T('Turn PRESETS to give it to a different friend.',['PRESETS'],s=>s.turned.has('PRESETS'),'Same notes, new voice.')],
+r:'Try <b>FX</b> on each of the four layers. If you lose something you liked, tap <b>EDIT</b> straight away.'}));
+MK.push(add(1,{t:'5. Pick the mood',pic:'chords',i:'Chords are groups of notes that go underneath and decide how a song feels. BOP-1 has four sets, and your bass and sparkle follow them.',
+b:[['Your job','Choose the mood that suits your song.']],
+s:[T('Hold GLO and press the 2nd long key: sad.',['GLO',lk(2)],s=>X(15)===1,'Same tune, different feeling.'),
+T('Hold GLO and press the 3rd long key: brave.',['GLO',lk(3)],s=>X(15)===2,'Ready for an adventure.'),
+T('Hold GLO and press the 4th long key: sleepy.',['GLO',lk(4)],s=>X(15)===3,'Slow it down with SELECT and it’s a lullaby.'),
+T('Pick your favourite. The 1st key is happy.',['GLO',lk(1),lk(2),lk(3),lk(4)],s=>s.taps('GLO')>=1&&s.longs>=1,'Good choice.')],
+r:'Hold <b>GLO</b> and try all four moods while the whole song plays. Tap <b>GLO</b> to swap between one part and the whole song.'}));
+MK.push(add(1,{t:'6. Turn it into a song',pic:'parts',i:'So far you’ve worked on part A. Real songs go somewhere else and come back, like a verse and a chorus.',
+b:[['Your job','Make part B a bit different from part A, then join them in an order you like.'],['A good first song','A A B A. Play the first bit twice, change, then come home.']],
+s:[T('Hold ARP and press the 2nd long key, then let go. That’s part B.',['ARP',lk(2)],s=>X(12)===1&&X(14)===0,'You only hear part B now.'),
+T('Change something in part B. Tapping FX is the quickest way.',['FX'],s=>s.taps('FX')>=1,'Part A hasn’t changed at all.'),
+T('Hold ARP and press long keys 1, 1, 2, 1. Then let go.',['ARP',lk(1),lk(2)],s=>X(16)===4&&X(39)===0x0100,'A A B A. You made a song!'),
+T('Tap GLO to hear just one part, then tap again for the whole song.',['GLO'],s=>s.taps('GLO')>=2,'Use this to fix one part at a time.')],
+r:'Make your own order with three different parts, like A A B B C A. Then press <b>SAVE</b> and pick a long key to keep it.'}));
+
+LB.push(add(2,{t:'What to do in the Lab',all:1,f:'bloop',pic:'flow',i:'The Lab is where sounds get invented. There’s no song to write here. You make a sound, then use it in Play and Make.',
+b:[['Your job','Go through the lessons in order. Each one is about one part of the synth. After that, build sounds of your own.'],['How the Lab works','A button picks a part of the synth. The four knobs on the right then change that part. The screen shows their names.'],['Two rooms','On your real synth the Lab first asks: 1 for the synth, 2 for BOP-1’s own lessons.'],['Finished when','You can say what each page does, and you’ve saved a sound you made.']],
+s:[T('Press SEQ, then ENV, then LFO. Watch the picture and the four names change.',['SEQ','ENV','LFO'],s=>s.taps('SEQ')&&s.taps('ENV')&&s.taps('LFO'),'Same knobs, different jobs.'),
+T('Press GLO and play some keys. Then press GLO again.',['GLO'],s=>s.taps('GLO')>=2,'Scale plays only notes that fit. Piano plays every note.'),
+T('Turn PRESETS to start from another friend, then play.',['PRESETS'],s=>s.ch(0)&&s.longs,'It’s easier to change a sound than to start from nothing.')],
+r:'Press <b>HOME</b>, then the <b>3rd long key</b> twice, then the <b>1st long key</b>. Visit all six pages: SEL, SEQ, ENV, LFO, ARP and FX.'}));
+for(let i=0;i<13;i++)LB.push(i);
+LB.push(add(2,{t:'Save your own friend',all:1,f:'zig',pic:'wave',i:'A sound you make in the Lab can become a friend. Then it joins the others in Play and Make, so your songs can use it.',
+b:[['Your job','Make a sound nobody else has, and keep it.'],['Good to know','There’s room for eight. Friends saved on this tablet are for practice, so save the real ones on your synth.']],
+s:[T('Change the sound: turn knob 1 (Wave), then play it.',['K1'],s=>s.dv(0)>=10&&s.longs,'A new voice.'),
+T('Press SAVE.',['SAVE'],s=>s.taps('SAVE')>=1,'Knob 1 now picks your friend’s colour.'),
+T('Press one of the first eight long keys to choose its place.',[1,2,3,4,5,6,7,8].map(lk),s=>s.ch(54),'It’s one of the gang now.')],
+r:'Save a friend, then go to <b>Play</b> and turn <b>ALGORITHM</b> past the eight friends to find it.'}));
+LB.push(add(2,{t:'BOP-1’s own lessons',all:1,les:1,f:'bloop',pic:'screen',i:'Your synth has ten tiny lessons inside it, and each one earns a sticker. They’re quicker than the ones on this tablet, so use them to check what you remember.',
+b:[['How to start','In the Lab, press the 2nd long key for lessons, then a long key from 1 to 10 to pick one.'],['How to move on','OCT+ is next. OCT− is back. If OCT+ does nothing, the card wants you to try something first.'],['The ten','Sound, high and low, shapes, the filter, envelopes, the LFO, two oscillators, beats, scales, and chords.'],['Finished when','You have all ten stickers.']],
+s:[T('Press the 1st long key to open lesson 1.',[lk(1)],s=>X(40)===1&&X(41)===0,'Each lesson is three to five little cards.'),
+T('Press OCT+ to go to the next card. Do it twice.',['OCT+'],s=>X(40)===1&&X(42)>=2,'This card says “Try it!”'),
+T('Do what it says: play a key.',[lk(5)],s=>s.longs>=1,'A star shows you did it.'),
+T('Press OCT+ to finish and win the sticker.',['OCT+'],s=>s.ch(54)||X(43)>>16&1&&s.taps('OCT+'),'One down, nine to go.')],
+r:'Do one lesson a day. Look in <b>Games</b>, long key 7, to see your stickers.'}));
+LB.push(13);
+
+const OPEN=(g,why)=>T(`Press long key ${g+1} twice to start.`,[lk(g+1)],s=>X(20)===g&&(X(19)===1||X(19)===2),why);
+const END=(g,t,h=[])=>T(t,h,s=>X(20)===g&&X(19)===3,'Stars! Press any key to go back to the games.');
+GA.push(add(3,{t:'What to do in Games',all:1,pic:'screen',i:'Six short games that train your ears and fingers. You always get at least one star, even if it goes badly.',
+b:[['Your job','Win stars. Your first sticker comes at 3 stars, then you get another every 5.'],['Which first?','Start with Follow the lights. Then High or low, then Copy me. Beat copy, Sound match and Name the friend are trickier.'],['Handy buttons','PLAY lets you hear it again in most games. HOME leaves.'],['Do they get harder?','High or low and Sound match do, each time you finish one. Follow the lights moves on to a new tune.']],
+s:[T('Press long keys 1 to 6, once each, and read the names on the screen.',[1,2,3,4,5,6].map(lk),s=>s.longs>=6,'One press picks a game. Pressing the same key again starts it.')],
+r:'Press <b>HOME</b>, then the <b>4th long key</b> twice. Pick a game with a long key, and press it again to start.'}));
+GA.push(add(3,{t:'1. Follow the lights',pic:'screen',i:'A key lights up. Press it, and the next one lights. Keep going and a real tune comes out.',
+b:[['What it teaches','Finding your way round the keys.'],['Stars','3 stars for one mistake or none. 2 stars for up to four.'],['Hurry?','No. There’s no timer, so go as slowly as you like.'],['The tunes','Twinkle Twinkle, Hot Cross Buns, Mary Had a Little Lamb, Frère Jacques, Row Your Boat, Old MacDonald, Ode to Joy and Happy Birthday.']],
+s:[OPEN(0,'Look for the lit key.'),T('Press the lit key four times in a row. It moves!',s=>['k'+X(44)],s=>X(20)===0&&(X(24)>=4||X(19)===3),'That’s the start of the tune.'),END(0,'Finish the tune.',s=>['k'+X(44)])],
+r:'Play the same tune, then try it again without looking at the lights. Can you do it from memory?'}));
+GA.push(add(3,{t:'2. Copy me',pic:'screen',i:'The friend sings a note and you sing it back. Then it adds one more. How long can you go?',
+b:[['What it teaches','Remembering sounds in order.'],['Your keys','Only four keys count: long keys 5, 7, 9 and 12.'],['Stars','2 stars if you reach five notes. 3 stars if you reach eight. One mistake ends it.'],['Tip','Hum the notes, or say the numbers as they play: “five, nine, seven”.']],
+s:[OPEN(1,'Listen first. Don’t press yet.'),T('Copy it back. Do two rounds.',[lk(5),lk(7),lk(9),lk(12)],s=>X(20)===1&&(X(21)>=2||X(19)===3),'It gets one note longer each time.'),END(1,'Keep going until you miss one.',[lk(5),lk(7),lk(9),lk(12)])],
+r:'Take turns with a grown-up. Who can remember the longest one?'}));
+GA.push(add(3,{t:'3. High or low?',pic:'screen',i:'You hear two notes. Was the second one higher or lower than the first?',
+b:[['What it teaches','Hearing whether a tune goes up or down.'],['How to answer','OCT+ for higher. OCT− for lower.'],['Hear it again','Press any long key, or PLAY.'],['Stars','Eight goes. Get 7 right for 3 stars, or 5 for 2 stars.'],['It gets harder','After two games the notes move closer together, and again after five.']],
+s:[OPEN(2,'Listen for both notes.'),T('Answer two of them with OCT+ or OCT−.',['OCT-','OCT+'],s=>X(20)===2&&(X(21)>=2||X(19)===3),'If you’re not sure, hear it again. Nobody’s timing you.'),END(2,'Do all eight.',['OCT-','OCT+'])],
+r:'Shut your eyes while you listen. It’s often easier.'}));
+GA.push(add(3,{t:'4. Beat copy',pic:'echo',i:'Listen to a rhythm, wait for four clicks, then tap it back on any short key.',
+b:[['What it teaches','Keeping time.'],['Watch the squares','The screen shows eight squares. Blue ones are the hits. Tap on blue and leave the gaps empty.'],['When to start','Count the clicks: 1, 2, 3, 4. Then go straight in.'],['Stars','Four goes. Get all four for 3 stars, or two for 2 stars.']],
+s:[OPEN(3,'Shhh. Listen.'),T('After four clicks, tap it on a short key. Do one round.',[sk(1),sk(2),sk(3)],s=>X(20)===3&&(X(21)>=1||X(19)===3),'A pop means you got it. A boing means nearly.'),END(3,'Do all four.',[sk(1),sk(2),sk(3)])],
+r:'Clap it before you tap it. If you can clap it, you can play it.'}));
+GA.push(add(3,{t:'5. Sound match',pic:'screen',i:'There’s a mystery sound. Turn the knobs until your friend sounds just like it.',
+b:[['What it teaches','Listening like a sound designer. It’s the Lab turned into a game.'],['Hear them','PLAY is the mystery sound. Any long key is yours.'],['Hot or cold','The bar in the middle fills up and turns red as you get closer.'],['Stars','Always 3 stars when you match it. Take as long as you like.'],['It gets harder','First it’s only knob 1 (shape). Then bright, then short or long, then wobble.']],
+s:[OPEN(4,'Listen to the mystery sound.'),T('Press PLAY to hear it, then a long key to hear yours.',['PLAY',lk(5)],s=>X(20)===4&&(X(19)===3||s.taps('PLAY')&&s.longs),'How are they different? Buzzier? Softer?'),END(4,'Turn knob 1 slowly until the bar is full.',['K1'])],
+r:'Before you touch a knob, say what’s different: is it brighter, buzzier, or shorter? Then fix that.'}));
+GA.push(add(3,{t:'6. Name the friend',pic:'screen',i:'You hear one friend but see three. Which one made the sound?',
+b:[['What it teaches','Telling sounds apart by their character.'],['How to answer','Long key 1, 2 or 3, matching the three friends on the screen.'],['Hear it again','Press PLAY.'],['Stars','Six goes. Get 5 right for 3 stars, or 3 for 2 stars.'],['Clues','Bloop is round and soft. Zig is buzzy. Bit is a robot. Wub is deep. Twinkle is a bell. Bubbles is a plink. Fizz is wind. Pointy is a flute.']],
+s:[OPEN(5,'Listen, then look at the three friends.'),T('Answer one with long key 1, 2 or 3.',[lk(1),lk(2),lk(3)],s=>X(20)===5&&(X(21)>=1||X(19)===3),'Spiky looks buzzy. Round looks soft.'),END(5,'Do all six.',[lk(1),lk(2),lk(3)])],
+r:'Stuck? Go to Play and turn <b>ALGORITHM</b> to hear all eight friends again.'}));
+GA.push(add(3,{t:'7. The sticker book',pic:'screen',i:'All your stars turn into stickers, and this is where they live.',
+b:[['How many?','26 altogether. Eight friends and eight styles come from game stars. Ten come from BOP-1’s own Lab lessons.'],['How far is it?','You need 78 stars from games to fill the first sixteen.'],['Good to know','You never lose a sticker. The ones on this tablet start again each time, but your synth keeps yours.']],
+s:[T('Press long key 7 twice to open it.',[lk(7)],s=>X(19)===4,'Dark circles are the ones still to win. Any key goes back.')],
+r:'Open your real sticker book and count them. What’s your next one going to be?'}));
+const LIST=[PL,MK,LB,GA];LIST[2].forEach(i=>{L[i].d=2});
+// every control, door by door
+const RB={HOME:'Go to the four doors. Press it again to come back.',EDIT:'Tap: oops, undo the last big change.',PLAY:'Music on and off.',SAVE:'Keep this song in one of eight places. Turn ALGORITHM there to open one.'};
+const CT=[
+{MASTER:'How loud it is.',SELECT:'Slower or faster: turtle or rabbit.',PRESETS:'The style of music. Eight to try.',ALGORITHM:'Swap your friend.',K1:'Shape. Changes its body and its voice.',K2:'Bright. Opens and closes its mouth.',K3:'Wobble. How much it shakes.',K4:'Echo. Bedroom, cave, canyon, space.',FX:'Tap: a surprise new song. Hold it with a long key: a magic trick.',SEL:'Nothing in Play.',ENV:'Short, medium or long notes.',LFO:'Wobble on or off.',GLO:'Nothing in Play.',ARP:'Sparkle on or off.',SEQ:'Drums on or off.',REC:'Loop me: records what you play and repeats it.','OCT-':'Lower and bigger.','OCT+':'Higher and smaller.',...RB,EDIT:'Tap: oops, undo. Hold for two seconds: wipe your loop.'},
+{MASTER:'How loud it is.',SELECT:'Slower or faster.',PRESETS:'The friend playing this layer. On Beats, the drum.',ALGORITHM:'Which layer you’re working on: Beats, Bass, Tune or Sparkle.',K1:'Shape. On Beats, how high the drum is. With a step held, its note.',K2:'Bright. On Beats, how long the drum is. With a step held, its length.',K3:'Wobble. On Beats, swing.',K4:'Echo.',FX:'Help me: a new idea for this layer.',SEL:'This layer quiet, or back again.',ENV:'Short or long notes. On Beats, hold it and press a step to make it loud.',LFO:'Wobble on or off.',GLO:'Hold with long keys 1 to 4: happy, sad, brave, sleepy. Tap: one part, or the whole song.',ARP:'Hold with long keys 1 to 4: pick part A, B, C or D. Press several for a song.',SEQ:'Turns the long keys into sixteen steps, and back.',REC:'Records what you play into this layer.','OCT-':'This layer lower.','OCT+':'This layer higher.',...RB,EDIT:'Tap: oops, undo. Hold for two seconds: clear this layer in this part.'},
+{...KI,...BI,K1:'Changes with the page. Its name is on the screen.',K2:'Changes with the page.',K3:'Changes with the page.',K4:'Changes with the page.'},
+{MASTER:'How loud it is.',SELECT:'Moves along the games.',PRESETS:'Nothing in Games.',ALGORITHM:'Moves along the games.',K1:'Sound match: shape.',K2:'Sound match: bright, once you’re further on.',K3:'Sound match: short or long, once you’re further on.',K4:'Sound match: wobble, once you’re further on.',FX:'Nothing in Games.',SEL:'Nothing in Games.',ENV:'Nothing in Games.',LFO:'Nothing in Games.',GLO:'Nothing in Games.',ARP:'Nothing in Games.',SEQ:'Nothing in Games.',REC:'Nothing in Games.',EDIT:'Nothing in Games.',SAVE:'Nothing in Games.',HOME:'Leave, back to the four doors.',PLAY:'Start the game, or hear it again.','OCT-':'High or low: the second note was lower.','OCT+':'High or low: the second note was higher.'}];
+const KEYS=[['Long keys','Your friend sings. Every one fits the song.','Short keys','Drums and funny sounds: kick, snare, clap, hat, tom, cowbell, boing, laser, pop, whoosh and ta-da.'],['Long keys','On Beats, the sixteen steps. On the other layers, notes.','Short keys','On Beats, pick the drum. On the other layers, drums to play along.'],['Long keys','Play the sound you’re making.','Short keys','In Piano, the notes in between. In Scale, drums.'],['Long keys','Pick a game, then play it.','Short keys','Beat copy: tap the rhythm.']];
+
+let cur=0,at=0,on=false,node=null,an=null,S={v:{},pg:0,door:2,env:0,lfo:0,tx:[],sc:null,x:[]},held=new Set(),heard=0,note=0,adv=0,done={},lastC=null,realMode=0,master=2800;
+try{done=JSON.parse(localStorage.bopCourse||'{}')||{}}catch(e){}
+const it=()=>L[cur],send=m=>node&&node.post(m);
+
+// ---- the panel (positions from BOP-1's emulator)
+const BA=[0,1,2,4,5,7,8,9,11,12,14];
+const BTN={FX:0,SEL:1,ENV:2,LFO:3,EDIT:4,GLO:5,HOME:6,SAVE:7,ARP:8,SEQ:9,PLAY:10,REC:11,'OCT-':12,'OCT+':13},ENC={SELECT:0,ALGORITHM:1,PRESETS:2,K1:3,K2:4,K3:5,K4:6};
+const G={},KEY=[];
+{let s='<rect x="4" y="4" width="992" height="632" rx="42" fill="#d8442a" stroke="#96260f" stroke-width="6"/><rect x="306" y="50" width="224" height="224" rx="10" fill="#160f0e"/><rect x="36" y="340" width="928" height="270" rx="26" fill="#96260f"/>',hs=[];
+const kn=(x,y,r,l)=>{s+=`<g class="kn" data-c="${l}"><circle cx="${x}" cy="${y}" r="${r}"/><path d="M${x} ${y-r+5}v11" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="${x}" y="${y-r-12}" font-size="16">${l[0]==='K'?'Knob '+l[1]:l}</text></g>`;hs.push([l,x-r-20,y-r-14,2*r+40,2*r+34,'k',x,y])};
+kn(105,100,24,'MASTER');kn(215,100,24,'SELECT');kn(105,205,24,'PRESETS');kn(215,205,24,'ALGORITHM');for(let i=0;i<4;i++)kn(610+i*104,100,24,'K'+(i+1));
+const bt=(x,y,w,h,l)=>{s+=`<g class="btn" data-c="${l}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9"/><text x="${x+w/2}" y="${y+h/2+5}" font-size="15">${l.replace('-','−')}</text></g>`;hs.push([l,x-4,y-6,w+8,h+12,'b'])};
+bt(72,268,82,38,'OCT-');bt(170,268,82,38,'OCT+');['FX','SEL','ENV','LFO','EDIT','GLO'].forEach((l,i)=>bt(582+i*63,170,54,50,l));['HOME','SAVE','ARP','SEQ','PLAY','REC'].forEach((l,i)=>bt(582+i*63,236,54,50,l));
+const pt=904/16,w=pt*.78,ky=(k,x,y,h,b,t)=>{s+=`<g class="key ${b?'bk':''}" data-k="${k}"><rect class="f" x="${x}" y="${y}" width="${w}" height="${h}" rx="${w/2}"/>${b?'':`<text x="${x+w/2}" y="${y+h-15}">${t}</text>`}</g>`;hs.push([k,x-(pt-w)/2,y-6,pt,h+12,'n'])};
+WK.forEach((k,i)=>ky(k,48+i*pt+(pt-w)/2,340+270*.43,270*.52,0,'FGABCDE'[i%7]));BK.forEach((k,i)=>ky(k,48+(BA[i]+1)*pt-w/2,340+270*.06,270*.33,1));
+$('panel').innerHTML=s;
+for(const g of $('panel').querySelectorAll('[data-c]'))G[g.dataset.c]=g;for(const g of $('panel').querySelectorAll('[data-k]'))KEY[g.dataset.k]=g;
+for(const [l,x,y,w2,h,t,cx,cy] of hs){const d=document.createElement('div');d.className='hit';d.style.cssText=`left:${x/10}%;top:${y/6.4}%;width:${w2/10}%;height:${h/6.4}%`;d.setAttribute('role',t==='k'?'slider':'button');d.setAttribute('aria-label',t==='n'?'Key '+(+l+1):l);d.dataset.id=l;$('hits').append(d);
+ if(t==='n')bindKey(d,+l);else if(t==='b')bindBtn(d,l);else bindKnob(d,l,cx,cy)}}
+
+const free=()=>it().free||it().all||it().d!==2,
+M={longs:0,shorts:0,caught:0,tap:{},turned:new Set(),x0:null,v0:null,layers:new Set(),tricks:new Set(),ht:new Set(),ch:new Set()},fresh=()=>{M.longs=M.shorts=M.caught=0;M.tap={};for(const k of['turned','layers','tricks','ht','ch'])M[k].clear();M.x0=null},
+kids=()=>{for(const [i,k] of KEY.entries())k.classList.toggle('down',held.has(i))};
+const later=(t,f)=>{const w=70-(performance.now()-t);return setTimeout(f,Math.max(0,w))};
+function bindKey(d,k){let t0=0,tm=0;const up=()=>{clearTimeout(tm);tm=later(t0,()=>{if(held.delete(k)){sync();kids()}})};d.onpointerdown=e=>{e.preventDefault();if(real){tell(WK.includes(k)?'Long key '+(WK.indexOf(k)+1):'Short key '+(BK.indexOf(k)+1),KEYS[it().d][WK.includes(k)?1:3]);return}if(!on)return;d.setPointerCapture(e.pointerId);clearTimeout(tm);t0=performance.now();held.add(k);heard=performance.now();note=k;if(WK.includes(k)){M.longs++;if(S.k>>k&1)M.caught++}else M.shorts++;sync();kids()};d.onpointerup=d.onpointercancel=d.onlostpointercapture=up}
+function sync(){let m=0;for(const k of held)m|=1<<k;send({t:'keys',m})}
+let bm=0;
+function bindBtn(d,l){let t0=0,tm=0;const up=()=>{clearTimeout(tm);tm=later(t0,()=>{G[l].classList.remove('down');if(bm&1<<BTN[l]){bm&=~(1<<BTN[l]);send({t:'btn',m:bm})}})};
+ d.onpointerdown=e=>{e.preventDefault();d.setPointerCapture(e.pointerId);clearTimeout(tm);t0=performance.now();G[l].classList.add('down');tell(l,CT[it().d][l]);if(real||!on)return;M.tap[l]=(M.tap[l]||0)+1;
+  if(free()||['SEL','SEQ','ENV','LFO','ARP','FX','OCT-','OCT+'].includes(l)){bm|=1<<BTN[l];send({t:'btn',m:bm})}else $('info').append(' (It works in Explore.)')};
+ d.onpointerup=d.onpointercancel=d.onlostpointercapture=up}
+const ang={MASTER:50};
+function bindKnob(d,l,cx,cy){let y=null,x=0,acc=0;const ind=G[l].querySelector('path');
+ const turn=n=>{if(real||!on)return;ang[l]=(ang[l]||0)+n*(l==='MASTER'?4:14);
+  if(l==='MASTER'){master=Math.max(0,Math.min(4096,master+n*64));ang[l]=-135+270*master/4096;send({t:'master',v:master})}
+  else if(l[0]==='K'||free()){M.turned.add(l);if(held.size)M.ht.add(l);send({t:'enc',r:ENC[l],n})}
+  ind.setAttribute('transform',`rotate(${ang[l]} ${cx} ${cy})`)};
+ const say=()=>{lastC=l;knobInfo()};
+ d.onpointerdown=e=>{e.preventDefault();d.setPointerCapture(e.pointerId);y=e.clientY;x=e.clientX;acc=0;say()};
+ d.onpointermove=e=>{if(y===null)return;acc+=(y-e.clientY)+(e.clientX-x);y=e.clientY;x=e.clientX;const n=Math.trunc(acc/6);if(n){acc-=n*6;turn(n)}};
+ d.onpointerup=d.onpointercancel=()=>{y=null};d.tabIndex=0;
+ d.onkeydown=e=>{const n={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(n){e.preventDefault();say();turn(n)}};
+ d.addEventListener('wheel',e=>{e.preventDefault();say();turn(e.deltaY<0?1:-1)},{passive:false})}
+const tell=(h,t)=>{lastC=null;$('info').innerHTML=`<b>${h.replace('-','−')}</b><br>${t}`};
+const val=k=>k===100?['1/16','1/8','3/16','1/4','3/8'][Math.min(4,S.v[100]*5/101|0)]:k===101?String(S.v[101]??''):S.tx[k]||'';
+function knobInfo(){const l=lastC;if(!l)return;const di=CT[it().d];if(l[0]!=='K'){$('info').innerHTML=`<b>${l}</b><br>${di[l]}${!free()&&l!=='MASTER'?' (It works in Explore.)':''}`;return}
+ if(S.door!==2){$('info').innerHTML=`<b>Knob ${l[1]}</b><br>${CT[Math.max(0,S.door)][l]}`;return}
+ const k=PG[S.pg][2][l[1]-1];$('info').innerHTML=`<b>Knob ${l[1]}: ${INFO[k][0]}, ${val(k)}</b><br>${INFO[k][1]}`}
+
+// ---- lessons
+const seen=i=>L[i].free||done[i];
+function nav(){const d=it().d;$('doors').innerHTML=DOORS.map((x,i)=>`<button data-d="${i}" aria-pressed="${i===d}">${x.n}<small>${x.sub}</small></button>`).join('');
+ $('nav').innerHTML=LIST[d].map(i=>`<button data-i="${i}" aria-current="${i===cur}" class="${done[i]?'done':''}">${L[i].t}</button>`).join('');const a=LIST[d].filter(i=>!L[i].free),n=a.filter(i=>done[i]).length;$('prog').textContent=`${DOORS[d].n}: ${n} of ${a.length} done`}
+const dl=a=>a.map(([h,t])=>`<div><dt>${h}</dt><dd>${t}</dd></div>`).join('');
+function steps(){$('rh').textContent=real?'All done!':'Now do it on your real BOP-1';$('did').textContent=real?'Next one':'I did it';$('back').textContent=real?'Do it again':'Back to the tablet';$('steps').innerHTML=it().s.map((x,i)=>`<li class="${i<at?'ok':i===at?'now':''}"><span>${x.t}<small>${x.w}</small></span></li>`).join('');$('steps').hidden=!!it().free||realMode;
+ $('real').hidden=!realMode;if(realMode){const f=F[it().f];$('how').innerHTML=it().d!==2||it().all?`<p>${real?'Want more? ':''}${it().r}</p>`:real?`<p>Want more? ${it().r}</p>`:`<p>Press <b>HOME</b>, the 3rd long key twice, then the 1st long key. Turn <b>ALGORITHM</b> until the top corner says Tune, and <b>PRESETS</b> until that word is ${f[2]}. That’s ${f[1]}, the sound we started with.</p><p>${it().r}</p>`}
+ where();hint()}
+function hint(){document.querySelectorAll('.hi').forEach(g=>g.classList.remove('hi'));const x=it().s[at];if(!x||!(on||real)||realMode)return;
+ if(x.h){const h=typeof x.h==='function'?(S.x.length&&(!real||live)?x.h():[]):x.h;for(const c of h)(c[0]==='k'?KEY[+c.slice(1)]:G[c])?.classList.add('hi');return}
+ if(x.b){G[x.b].classList.add('hi');return}if(x.k===undefined)return;
+ let p=x.p;if(p===2&&S.pg===3&&PG[3][2].includes(x.k))p=3;
+ if(S.pg!==p||real&&!live)G[PG[p][0]].classList.add('hi');if(S.pg===p||real&&!live)G['K'+(PG[p][2].indexOf(x.k)+1)].classList.add('hi')}
+const enter=()=>real?0:it().d===2?send({t:'lab',f:F[it().f][0],les:it().les}):send({t:'door',d:it().d});
+function start(i){cur=i;tell('Tap or turn anything','What it does shows here. Drag a knob up or down to turn it.');at=0;adv=0;realMode=0;t00=performance.now();heard=0;held.clear();kids();sync();$('title').textContent=it().t;$('idea').textContent=it().i;enter();fresh();$('tips').innerHTML=dl(it().b||[]);cv.className=['screen'].includes(it().pic)?'tall':'';const ov=LIST[it().d][0]===i;$('all').hidden=!ov;if(ov)$('right').insertBefore($('tips'),$('steps'));else $('left').append($('tips'));if(ov){const d=it().d,D=CT[d],q=KEYS[d];$('all').children[0].textContent=`Every control in ${DOORS[d].n}`;$('all').children[1].innerHTML=dl([[q[0],q[1]],[q[2],q[3]],...['K1','K2','K3','K4','MASTER','SELECT','PRESETS','ALGORITHM','OCT-','OCT+','FX','SEL','ENV','LFO','EDIT','GLO','HOME','SAVE','ARP','SEQ','PLAY','REC'].map(k=>[k[0]==='K'?'Knob '+k[1]:k.replace('-','−'),D[k]]).filter(x=>!/^Nothing/.test(x[1]))])}nav();steps();$('nav').querySelector('[aria-current=true]').scrollIntoView({block:'nearest',inline:'nearest'});try{localStorage.bopAt=i}catch(e){}}
+let ready=false,stepT=0,t00=0,real=false,live=false,mid=null,mi=null,mo=null,lastR=null,lastAt=0,TC=null,asked=0;
+try{real=localStorage.bopReal==='1'}catch(e){}
+const framed=(()=>{try{return self!==top}catch(e){return true}})(),canUSB=()=>!!navigator.requestMIDIAccess&&!framed;
+const OK=['1st','2nd','3rd','4th'];
+function where(){if(!ready)return;document.body.classList.toggle('real',real);if(STILL[it().d].complete)still();document.body.classList.toggle('auto',real&&live);for(const b of $('where').children)b.setAttribute('aria-pressed',String((b.dataset.r==='1')===real));
+ $('on').hidden=on||real;$('go2').hidden=on||real;$('usb').hidden=!real||!!it().free||!!realMode;if(!real)return;
+ const d=it().d,f=F[it().f],there=live&&S.door===d&&!(d===2&&!it().all&&S.x[53]);
+ const go=there?'':`Press <b>HOME</b>, then the <b>${OK[d]} long key</b> twice${d===2&&!it().les?', then the <b>1st long key</b>':it().les?', then the <b>2nd long key</b>':''}. `;
+ const snd=d===2&&!it().all?`Start from the same sound: turn <b>ALGORITHM</b> to Tune, then <b>PRESETS</b> until that word is ${f[2]}. `:'';
+ const own=d===1?'This changes the song on your synth, so press <b>SAVE</b> and keep it first if you love it. ':'';
+ $('ust').innerHTML=(live?'<b>Connected.</b> The ticks appear by themselves. ':'')+go+snd+own;$('ucon').hidden=live||!canUSB()}
+function check(){const x=it().s[at];if(!x||adv||realMode||performance.now()-t00<400)return;if(it().d===2&&!it().all&&S.door!==2)return;if(it().d!==2&&S.door!==it().d&&S.door!==-1)return;
+ if(!M.x0){M.x0=[...S.x];M.v0={...S.v}}S.x.forEach((q,i)=>{if(q!==M.x0[i])M.ch.add(i)});M.layers.add(S.x[10]);if(S.x[7]>2)M.tricks.add(S.x[7]);if(typeof x.h==='function')hint();
+ const st={v:S.v,pg:S.pg,held:held.size>0,count:held.size,note:S.env>.05,heard:heard>stepT||held.size>0&&S.env>.05,longs:M.longs,shorts:M.shorts,caught:M.caught,layers:M.layers.size,tricks:M.tricks.size,turned:M.turned,taps:l=>M.tap[l]||0,ch:i=>M.ch.has(i),cx:i=>M.ch.has(i),dx:i=>S.x[i]-M.x0[i],dv:i=>Math.abs(S.v[i]-M.v0[i]),heldTurn:l=>M.ht.has(l)};
+ if(x.ok(st)){adv=1;const c=cur;setTimeout(()=>{if(c===cur&&adv)tick()},350)}}
+function tick(){const c=cur;adv=0;at++;stepT=performance.now();fresh();if(at>=it().s.length){setTimeout(()=>{if(c===cur&&at>=it().s.length&&!realMode){realMode=1;if(real)save(c);steps();nav()}},real?1200:2600)}steps()}
+const save=i=>{done[i]=1;try{localStorage.bopCourse=JSON.stringify(done)}catch(e){}};
+$('steps').onclick=e=>{const li=e.target.closest('li');if(!real||!li||adv||realMode)return;if([...$('steps').children].indexOf(li)===at)tick()};
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)start(+b.dataset.i)};
+$('did').onclick=()=>{save(cur);const a=LIST[it().d],n=a[a.indexOf(cur)+1];start(n??LIST[(it().d+1)%4][0]);scrollTo({top:0})};
+$('doors').onclick=e=>{const b=e.target.closest('button');if(b){const d=+b.dataset.d;start(LIST[d].find(i=>!done[i])??LIST[d][0])}};
+$('back').onclick=()=>start(cur);$('lab').onclick=()=>{t00=performance.now();enter()};
+
+// ---- the pictures
+const STILL=/*STILLS*/.map(u=>{const i=new Image();i.src=u;return i});
+const cv=$('pic'),C=cv.getContext('2d');let W=0,H=0,hist=[],fq=null;
+const OR='#ff965a',YE='#ffdc50',GR='#78dc8c',BL='#78aaff',PU='#e68cff',CR='#fff4e0',DI='#5a5e90';
+const wav=(v,p)=>{p-=Math.floor(p);const f=[Math.sin(p*6.2832),1-4*Math.abs(p<.25?p+.25-.5:p-.25-.5)*1,2*p-1,p<.5?1:-1];f[1]=p<.25?p*4:p<.75?2-p*4:p*4-4;const i=Math.min(3,v/25|0),t=v/25-i;const b=i===3?Math.sin(p*917+Math.floor(p*40)*91.7):f[i+1];return f[i]*(1-t)+b*t};
+const line=(f,c,w=3,x0=10,x1=W-10)=>{C.beginPath();for(let x=x0;x<=x1;x+=2)C.lineTo(x,f((x-x0)/(x1-x0)));C.strokeStyle=c;C.lineWidth=w;C.lineJoin='round';C.stroke()};
+const txt=(s,x,y,c=CR,z=14,a='center')=>{C.fillStyle=c;C.font=`600 ${z}px Roboto,system-ui,sans-serif`;C.textAlign=a;C.fillText(s,x,y)};
+function scope(st,f,c,w=3){const s=S.sc?.[st];if(!s)return false;let pk=.02,i0=0;for(const x of s)pk=Math.max(pk,Math.abs(x));for(let i=1;i<128;i++)if(s[i-1]<0&&s[i]>=0){i0=i;break}
+ line(u=>f(s[Math.min(255,i0+u*127|0)]/pk),c,w);return true}
+const fx=hz=>12+(W-24)*Math.log2(hz/40)/8.64;
+function bars(x0,x1,y0,y1,c){if(!fq)return;an.getByteFrequencyData(fq);const n=38;for(let i=0;i<n;i++){const a=40*2**(8.64*i/n),b=40*2**(8.64*(i+1)/n),st=an.context.sampleRate/an.fftSize;let m=0;for(let j=Math.max(1,Math.floor(a/st));j<=Math.ceil(b/st)&&j<fq.length;j++)m=Math.max(m,fq[j]);const h=Math.max(2,(m/255)**1.6*(y1-y0));C.fillStyle=c;C.fillRect(x0+(x1-x0)*i/n+1,y1-h,(x1-x0)/n-2,h)}}
+const PIC={
+flow(){const bw=Math.min(96,W*.2),y=H*.3,xs=[.13,.38,.63,.87].map(x=>x*W),pg=S.pg,g=held.size?1:.0,t=performance.now()/500%1;
+ const box=(x,y,l,c,o,sub)=>{C.fillStyle=o?c:'#2c2a60';C.beginPath();C.roundRect(x-bw/2,y-22,bw,44,9);C.fill();txt(l,x,y+5,o?'#14121f':CR,W<420?12:15);if(sub)txt(sub,x,y+40,o?c:'#a9aed8',13)};
+ C.strokeStyle=g?CR:DI;C.lineWidth=3;C.setLineDash([8,8]);C.lineDashOffset=-t*16;C.beginPath();C.moveTo(xs[0],y);C.lineTo(xs[3],y);C.stroke();C.strokeStyle=BL;C.beginPath();C.moveTo(W*.32,H*.8);C.lineTo(xs[2]-8,y+22);C.moveTo(W*.68,H*.8);C.lineTo(xs[1]+14,y+22);C.stroke();C.setLineDash([]);
+ box(xs[0],y,'OSC',OR,pg<2,'makes it');box(xs[1],y,'FILTER',YE,pg===2||pg===3,'shapes it');box(xs[2],y,'AMP',GR,g&&S.env>.05,'loudness');box(xs[3],y,'FX',PU,pg===7,'finishes it');box(W*.32,H*.82,'ENVELOPE',BL,pg===4);box(W*.68,H*.82,'LFO',BL,pg===5)},
+wave(){const h=H*.56,v=S.v[0]||0,m=W*.0;
+ line(u=>h*.6-wav(v,u*2.5)*h*.3,'#5a3b35',2);if(held.size||S.env>.03)scope(0,a=>h*.6-a*h*.3,OR,4);else line(u=>h*.6-wav(v,u*2.5)*h*.3,OR,3);
+ txt('The wiggle: '+(S.tx[0]||''),12,18,OR,14,'left');txt('What’s inside it',12,H*.62+12,GR,14,'left');bars(12,W-12,H*.66,H-8,GR)},
+two(){const v=S.v,r=2**(((v[2]??24)-24)/12)*2**((v[3]||0)/1200*3),mx=(v[4]||0)/100,t=performance.now()/9000,a=u=>wav(v[0]||0,u*4),b=u=>wav(v[1]||0,u*4*r+(v[3]?t*v[3]*.4:0));
+ line(u=>H*.2-a(u)*H*.12,mx<.99?OR:DI,3);line(u=>H*.5-b(u)*H*.12,mx>.01?BL:DI,3);line(u=>H*.82-(a(u)*(1-mx)+b(u)*mx)*H*.14,CR,4);
+ txt('Oscillator 1',12,16,OR,13,'left');txt('Oscillator 2',12,H*.35,BL,13,'left');txt('Added together',12,H*.66,CR,13,'left')},
+filter(){const v=S.v,fc=40*2**(8.64*(v[6]||0)/100),q=.7+((v[7]||0)/100)**2*9,ty=v[8]||0,b=H-24;bars(12,W-12,26,b,'#6f78c8');
+ const g=u=>{const w=40*2**(8.64*u)/fc,d=Math.sqrt((1-w*w)**2+(w/q)**2);return[1,w/q,w*w][ty]/d};line(u=>b-(b-14)*g(u)/(g(u)+1.1),YE,4,12,W-12);
+ txt('low',14,H-7,CR,13,'left');txt('high',W-14,H-7,CR,13,'right');txt((S.tx[8]||'')+', '+(S.tx[6]||''),W/2,H-7,YE,14)},
+env(){const v=S.v,a=(v[11]||0)*.6,d=(v[12]||0)*.6,s=(v[13]||0)/100,r=(v[14]||0)*.6,k=(W-60)/Math.max(110,a+d+r+34),b=H-30,t=26,x=[24];x.push(x[0]+a*k+3);x.push(x[1]+d*k);x.push(x[2]+34*k);x.push(x[3]+r*k+3);const y=[b,t,b-(b-t)*s,b-(b-t)*s,b];
+ C.beginPath();x.forEach((X,i)=>C.lineTo(X,y[i]));C.fillStyle='#78aaff22';C.fill();C.strokeStyle=BL;C.lineWidth=4;C.lineJoin='round';C.stroke();
+ let last=-99,row=0;['Attack','Decay','Sustain','Release'].forEach((l,i)=>{const X=Math.max((x[i]+x[i+1])/2,last+(W<420?52:62));last=X;txt(l,X,H-9,CR,W<420?12:14)});
+ const e=Math.min(1,S.env);C.fillStyle=YE;C.fillRect(W-16,b-(b-t)*e,8,(b-t)*e);C.beginPath();C.arc(W-12,b-(b-t)*e,9,0,7);C.fill();C.strokeStyle='#ffdc5055';C.lineWidth=2;C.beginPath();C.moveTo(24,b-(b-t)*e);C.lineTo(W-20,b-(b-t)*e);C.stroke()},
+lfo(){const w=W*.62,tg=S.v[18]||0,dp=(S.v[17]||0)/100,m=H*.5;C.beginPath();hist.forEach((h,i)=>C.lineTo(w*i/hist.length+10,m-h*H*.36*Math.max(.05,dp)));C.strokeStyle=PU;C.lineWidth=4;C.stroke();
+ const l=S.lfo*dp;C.fillStyle=YE;C.beginPath();C.arc(w+10,m-l*H*.36,8,0,7);C.fill();const x=W*.82,R=Math.min(H*.24,W*.12);C.strokeStyle='#2c2a60';C.lineWidth=9;C.beginPath();C.arc(x,m-6,R,.75*Math.PI,2.25*Math.PI);C.stroke();const an2=-Math.PI/2+l*2.2;C.strokeStyle=YE;C.lineWidth=5;C.lineCap='round';C.beginPath();C.moveTo(x,m-6);C.lineTo(x+Math.cos(an2)*R*.85,m-6+Math.sin(an2)*R*.85);C.stroke();C.lineCap='butt';
+ txt('The invisible hand is turning',x,17,CR,W<420?10:13);txt(['Pitch','Filter','Volume'][tg],x,H-12,YE,17);txt('Slow wave, '+(S.tx[16]||''),12,17,PU,13,'left')},
+arp(){const o=S.v[21]||1,p=S.v[19]||0,ks=[...held].sort((a,b)=>a-b),n=ks.length||3,q=[];for(let a=0;a<o;a++)for(let i=0;i<n;i++)q.push((ks[i]??[7,11,14][i])+12*a);let s=[...q];if(p===2)s.reverse();if(p===3)s=q.concat(q.slice(1,-1).reverse());if(p===4)s=q.map((_,i)=>q[i*7%q.length]);
+ const rep=[];while(rep.length<16)rep.push(...s);rep.length=16;const lo=Math.min(...q),hi=Math.max(...q),ms=[480,240,120,60][S.v[20]??2],c=p&&ks.length?Math.floor((performance.now()-heard)/ms)%16:-1;
+ rep.forEach((k,i)=>{const x=12+(W-24)*i/16,y=H-46-(H-66)*(k-lo)/Math.max(12,hi-lo);C.fillStyle=!p?'#2c2a60':i===c?YE:GR;C.beginPath();C.roundRect(x+1,y,(W-24)/16-3,15,5);C.fill()});txt(!p?'Arp is off':ks.length?'Playing your keys '+S.tx[19].toLowerCase():'Hold some keys',W/2,H-9,CR,14)},
+screen(){const z=Math.min(H-12,W*.52),x0=(W-z)/2,y0=(H-z)/2,q=z/240;C.imageSmoothingEnabled=true;C.drawImage(on&&!real?$('scr'):STILL[it().d],x0,y0,z,z);
+ const d=it().d,mn=!on||real||S.door===3&&S.x[19]===0,A=d===0?[['Style of\nmusic',14,14,0],['Bass\nfriend',30,105,0],['Drums',20,158,0],['Knobs\n1 to 4',20,206,0],['Sparkle\nfriend',210,105,1],['You!',150,66,1]]:d===1?[['Layers',10,16,0],['16 steps',24,86,0],['Layer\nname',14,154,0],['Knobs\n1 to 4',20,196,0],['Parts\nA B C D',228,16,1]]:mn?[['Pick with\nkeys 1–7',10,40,0],['Game’s\nname',40,160,0],['Your\nstars',140,214,1]]:[];
+ for(const [l,x,y,side] of A){const X=x0+x*q,Y=y0+y*q,tx=side?x0+z+10:x0-10,p=l.split('\n');C.strokeStyle=YE;C.lineWidth=2;C.beginPath();C.moveTo(X,Y);C.lineTo(side?x0+z+5:x0-5,Y);C.stroke();C.fillStyle=YE;C.beginPath();C.arc(X,Y,3,0,7);C.fill();p.forEach((s,i)=>txt(s,tx,Y+5+(i-(p.length-1)/2)*16,CR,W<480?12:14,side?'left':'right'))}},
+keep(){const w=Math.min(74,(W-60)/4),h=Math.min(w,(H-70)/2),x0=(W-4*w-30)/2,n=S.x[9];for(let i=0;i<8;i++){const x=x0+(i%4)*(w+10),y=40+(i/4|0)*(h+10);C.fillStyle=S.x[8]?'#5a56be':'#2c2a60';C.beginPath();C.roundRect(x,y,w,h,10);C.fill();txt(i+1,x+w/2,y+h/2+7,CR,20)}txt(S.x[8]===2?'Open: press the key of a kept song':S.x[8]?'Keep: press long key 1 to 8':n+(n===1?' song kept':' songs kept'),W/2,26,YE,15)},
+tricks(){const N=['chipmunk','giant','robot','stutter','slow-mo','wah','rise','drop'],c=4,w=(W-20)/c,h=(H-16)/2;N.forEach((l,i)=>{const x=10+(i%c)*w,y=8+(i/c|0)*h,o=S.x[7]===i+1;C.fillStyle=o?YE:'#2c2a60';C.beginPath();C.roundRect(x+3,y+3,w-6,h-6,10);C.fill();txt(i+1,x+w/2,y+h*.42,o?'#14121f':PU,22);txt(l,x+w/2,y+h*.75,o?'#14121f':CR,W<420?12:15)})},
+beat(){const R=[['Kick',27,[1,5,9,13],'#ff6e5a'],['Snare',28,[5,13],YE],['Hat',29,[1,3,5,7,9,11,13,15],BL]],x0=62,w=(W-x0-10)/16,h=Math.min(52,(H-46)/3);for(let i=0;i<16;i++){txt(i+1,x0+i*w+w/2,20,i%4?'#8d92c8':CR,W<480?10:13);if(S.x[35]===i){C.fillStyle='#ffffff1c';C.fillRect(x0+i*w,28,w,h*3+8)}}
+ R.forEach(([l,k,t,c],j)=>{const y=32+j*h;txt(l,8,y+h/2+5,c,15,'left');for(let i=0;i<16;i++){const o=S.x[k]>>i&1,g=t.includes(i+1);C.beginPath();C.roundRect(x0+i*w+2,y+4,w-4,h-10,5);C.fillStyle=o?c:'#24264f';C.fill();if(g&&!o){C.strokeStyle=c;C.lineWidth=2;C.setLineDash([4,3]);C.stroke();C.setLineDash([])}}})},
+chords(){const N=[['Happy',YE],['Sad',BL],['Brave','#ff6e5a'],['Sleepy',PU]],w=(W-20)/4;N.forEach(([l,c],i)=>{const x=10+i*w,o=S.x[15]===i,R=Math.min(w*.28,H*.2),X=x+w/2,Y=H*.4;C.fillStyle=o?'#3a3880':'#1a1c40';C.beginPath();C.roundRect(x+3,8,w-6,H-16,12);C.fill();C.fillStyle=c;C.beginPath();C.arc(X,Y,R,0,7);C.fill();C.strokeStyle=C.fillStyle='#14121f';C.lineWidth=3;C.lineCap='round';for(const q of[-1,1]){C.beginPath();if(i===3){C.moveTo(X+q*R*.4-R*.18,Y-R*.15);C.lineTo(X+q*R*.4+R*.18,Y-R*.15);C.stroke()}else{C.arc(X+q*R*.38,Y-R*.15,3.5,0,7);C.fill()}}C.beginPath();if(i===1)C.arc(X,Y+R*.72,R*.35,1.2*Math.PI,1.8*Math.PI);else C.arc(X,Y+R*.12,R*.42,.2*Math.PI,.8*Math.PI);C.stroke();C.lineCap='butt';txt(l,X,H-42,CR,W<420?14:17);txt('key '+(i+1),X,H-22,o?YE:'#a9aed8',13)})},
+parts(){const K=['A','B','C','D'],col=[OR,BL,GR,PU],w=Math.min(64,(W-50)/4),n=Math.min(S.x[16]||0,4),q=[];for(let i=0;i<n;i++)q.push(S.x[39]>>4*i&15);const row=(a,y,h,cur)=>{const x0=(W-a.length*(w+8))/2;a.forEach((p,i)=>{C.fillStyle=col[p]||DI;C.globalAlpha=cur(p,i)?1:.4;C.beginPath();C.roundRect(x0+i*(w+8),y,w,h,9);C.fill();C.globalAlpha=1;txt(K[p],x0+i*(w+8)+w/2,y+h/2+8,'#14121f',22)})};
+ txt('The part you’re working on',W/2,20,CR,14);row([0,1,2,3],28,H*.28,p=>p===S.x[12]);txt(S.x[16]>4?'Your song starts':'Your song',W/2,H*.58,CR,14);if(q.length)row(q,H*.58+10,H*.28,p=>!S.x[14]||p===S.x[36])},
+echo(){const w=(W-24)/8,o=S.x[20]===3&&S.x[19];txt(!o?'Eight squares, like this':S.x[19]===1?'Listen…':S.x[19]===2?'Your turn!':'Well done',W/2,28,YE,17);for(let i=0;i<8;i++){const p=o?S.x[47]>>i&1:[1,0,0,1,1,0,1,0][i];C.fillStyle=p?'#5096ff':'#24264f';C.beginPath();C.roundRect(12+i*w+3,H*.34,w-6,H*.34,8);C.fill();txt(p?'tap':'gap',12+i*w+w/2,H*.84,p?CR:'#8d92c8',14)}},
+fx(){const v=S.v,fb=(v[101]||0)/100,sp=[.055,.11,.165,.22,.33][Math.min(4,(v[100]||0)*5/101|0)],rv=(v[24]||0)/100,cr=(v[25]||0)/100,b=H-28;let a=1;
+ const w=C.createLinearGradient(12,0,12+(W-24)*(.15+rv*.85),0);w.addColorStop(0,'#e68cff77');w.addColorStop(1,'#e68cff00');C.fillStyle=w;C.beginPath();C.moveTo(20,b);C.lineTo(20,b-(b-24)*rv*.8);C.quadraticCurveTo(W*.3,b-10,W-12,b);C.fill();
+ for(let i=0;i<14&&a>.04;i++){const x=20+(W-60)*sp*i,h=(b-24)*a;C.fillStyle=i?BL:OR;if(cr>.05){const z=Math.max(4,cr*24);C.fillRect(x,b-Math.ceil(h/z)*z,16,Math.ceil(h/z)*z)}else{C.beginPath();C.roundRect(x,b-h,16,h,6);C.fill()}a*=i?fb:Math.min(fb,.95)}
+ txt('your note',20,H-9,OR,13,'left');txt('echoes',Math.max(100,20+(W-60)*sp*2),H-9,BL,13,'left');txt('reverb',W-14,H-9,PU,13,'right')}};
+function draw(){requestAnimationFrame(draw);const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(w!==W||h!==H||cv.width!==Math.round(w*d)){W=w;H=h;cv.width=Math.round(w*d);cv.height=Math.round(h*d)}C.setTransform(d,0,0,d,0,0);C.clearRect(0,0,W,H);
+ const p=it().pic==='auto'?S.door!==2?'screen':['wave','two','filter','filter','env','lfo','arp','fx'][S.pg]:it().pic;PIC[p]()}
+
+// ---- BOP-1's program, run in the audio thread (or on the page if that is not allowed)
+class Core{constructor(put){this.put=put;this.n=0;this.bl=-1;this.txs=''}
+async load(w){const st=new Proxy({clock_time_get:(a,b,o)=>{new DataView(this.x.memory.buffer).setBigUint64(o,BigInt(this.n++)*1000000n,true);return 0}},{get:(t,k)=>k in t?t[k]:()=>0});
+const r=await WebAssembly.instantiate(w,{wasi_snapshot_preview1:st});const x=this.x=r.instance.exports;x._initialize&&x._initialize();x.web_master(2800);x.web_boot();x.c_lab();x.c_friend(0);this.ready=1;this.put({t:'ready'})}
+msg(m){const x=this.x;if(!this.ready)return;if(m.t==='keys')x.web_keys(m.m>>>0);else if(m.t==='btn')x.web_buttons(m.m>>>0);else if(m.t==='enc')x.web_enc(m.r,m.n);else if(m.t==='master')x.web_master(m.v);else if(m.t==='lab'){x.c_door(0);x.c_lab();x.c_friend(m.f);if(m.les)x.c_les()}else if(m.t==='door')x.c_door(m.d);else if(m.t==='quiet')x.c_lab()}
+render(n,l,r){const x=this.x;x.web_render(n);const b=x.memory.buffer;l.set(new Float32Array(b,x.web_out_l(),n));r&&r.set(new Float32Array(b,x.web_out_r(),n));this.fr=(this.fr||0)+n;if(this.fr>=1470){this.fr=0;this.pub()}}
+pub(){const x=this.x,b=x.memory.buffer,v={};for(let i=0;i<27;i++)v[i]=x.c_get(i);for(const i of[100,101,103])v[i]=x.c_get(i);
+const X=[];for(let i=0,n=x.c_nx();i<n;i++)X.push(x.c_x(i));const m={t:'f',x:X,v,pg:x.c_get(102),door:x.c_get(105)?-1:x.c_get(104),env:x.c_env(),lfo:x.c_lfo(),b:x.web_lit_buttons()>>>0,k:x.web_lit_keys()>>>0,sc:[0,1,2].map(i=>new Float32Array(b,x.c_scope(i),256).slice())};
+const s=JSON.stringify(v);if(s!==this.txs){this.txs=s;m.tx=[];for(let i=0;i<27;i++){const u=new Uint8Array(b,x.c_text(i),24);let q='';for(const c of u){if(!c)break;q+=String.fromCharCode(c)}m.tx.push(q)}}
+const bl=x.web_blits();if(bl!==this.bl){this.bl=bl;m.fb=new Uint16Array(b,x.web_fb(),57600).slice()}this.put(m)}}
+const CORE='const Core='+Core.toString();
+const sx=$('scr').getContext('2d'),im=sx.createImageData(240,240);
+function got(m){if(m.t==='ready'||real)return;const pg=S.pg,dr=S.door;Object.assign(S,{x:m.x,k:m.k,v:m.v,pg:m.pg,door:m.door,env:m.env,lfo:m.lfo,sc:m.sc});if(m.tx){S.tx=m.tx;knobInfo()}hist.push(m.lfo);if(hist.length>90)hist.shift();
+ if(m.fb){const d=im.data;for(let i=0;i<57600;i++){const v=m.fb[i],p=(v>>8|v<<8)&65535;d[i*4]=(p>>11&31)*8.23;d[i*4+1]=(p>>5&63)*4.05;d[i*4+2]=(p&31)*8.23;d[i*4+3]=255}sx.putImageData(im,0,0)}
+ for(const l in BTN)G[l].classList.toggle('lit',!!(m.b>>BTN[l]&1));KEY.forEach((k,i)=>k.classList.toggle('lit',!!(m.k>>i&1)));
+ if(pg!==S.pg)hint();const away=!real&&S.door!==it().d&&!(it().d===2&&it().les)&&!(S.door===-1);$('lab').hidden=!away||performance.now()-t00<500;$('lab').textContent='Back to '+(it().d===2?'the Lab':DOORS[it().d].n);check()}
+async function boot(){const go=$('go'),g2=$('go2');go.disabled=g2.disabled=true;go.textContent=g2.textContent='Starting…';try{
+ const ac=new (window.AudioContext||webkitAudioContext)({sampleRate:44100,latencyHint:'interactive'});ac.resume();const w=Uint8Array.from(atob(WASM),c=>c.charCodeAt(0)).buffer;
+ an=ac.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=.6;an.minDecibels=-85;an.maxDecibels=-20;fq=new Uint8Array(an.frequencyBinCount);an.connect(ac.destination);
+ const viaWorklet=async()=>{const code=[CORE+`;registerProcessor('bop',class extends AudioWorkletProcessor{constructor(){super();this.c=new Core(m=>this.port.postMessage(m));this.port.onmessage=e=>e.data.t==='load'?this.c.load(e.data.w).catch(x=>this.port.postMessage({t:'bad',e:String(x)})):this.c.msg(e.data)}process(i,o){if(this.c.ready)this.c.render(o[0][0].length,o[0][0],o[0][1]);return true}})`].join('');
+  try{await ac.audioWorklet.addModule('data:text/javascript;charset=utf-8,'+encodeURIComponent(code))}catch(e){await ac.audioWorklet.addModule(URL.createObjectURL(new Blob([code],{type:'text/javascript'})))}const n=new AudioWorkletNode(ac,'bop',{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[2]});
+  await new Promise((ok,no)=>{const t=setTimeout(()=>no(Error('slow')),6000);n.port.onmessage=e=>{if(e.data.t==='ready'){clearTimeout(t);n.port.onmessage=x=>got(x.data);ok()}else if(e.data.t==='bad'){clearTimeout(t);no(Error(e.data.e))}};n.port.postMessage({t:'load',w:w.slice(0)})});n.connect(an);return{post:m=>n.port.postMessage(m),how:'worklet'}};
+ const onPage=async()=>{const c=new Core(got);await c.load(w.slice(0));const n=ac.createScriptProcessor(1024,0,2);n.onaudioprocess=e=>c.render(1024,e.outputBuffer.getChannelData(0),e.outputBuffer.getChannelData(1));n.connect(an);window.keepNode=n;return{post:m=>c.msg(m),how:'page'}};
+ try{node=location.hash==='#page'?await onPage():await viaWorklet()}catch(e){document.body.dataset.why=String(e.message||e);node=await onPage()}
+ on=true;$('on').hidden=g2.hidden=true;document.body.dataset.how=node.how;start(cur);document.addEventListener('visibilitychange',()=>{if(document.hidden)ac.suspend();else ac.resume()});navigator.wakeLock?.request('screen').catch(()=>{})
+}catch(e){go.disabled=g2.disabled=false;go.textContent=g2.textContent='Didn’t start. Try again';$('info').innerHTML='<b>The sound couldn’t start</b><br>';$('info').append('Open this page in Chrome and try again. ('+(e.message||e)+')')}}
+$('go').onclick=$('go2').onclick=boot;
+// ---- the real BOP-1, over a USB cable: it is only ever asked what has been done, never changed
+const REQ=[0xF0,0x7D,0x42,0x31,0x20,0xF7];
+function report(b){if(b.length<20||b[0]!==0xF0||b[1]!==0x7D||b[2]!==0x42||b[3]!==0x31||b[4]!==0x20||b[5]!==1)return;
+ let i=6;const g=n=>{let v=0;for(let j=0;j<n;j++)v+=b[i++]*2**(7*j);return v},n=g(1),v={};for(let j=0;j<n;j++)v[j]=g(1);v[100]=g(1);v[101]=g(1);v[103]=g(1)-8;const pg=g(1),menu=g(1),dr=g(1),nx=g(1),x=[];for(let j=0;j<nx;j++){const q=g(3);x.push(q>=1048576?q-2097152:q)}
+ const R={btn:[]};for(let j=0;j<14;j++)R.btn.push(g(1));R.l=g(1);R.s=g(1);R.c=g(1);R.t=[];R.h=[];for(let j=0;j<7;j++)R.t.push(g(1));for(let j=0;j<7;j++)R.h.push(g(1));const keys=g(4),lit=g(4);if(b[i]!==0xF7)return;
+ lastAt=performance.now();if(!real)return;const od=S.door,op=S.pg,om=S.x[53],first=!live;live=true;
+ const D=(a,c)=>(a-c+128)%128;if(lastR){M.longs+=D(R.l,lastR.l);M.shorts+=D(R.s,lastR.s);M.caught+=D(R.c,lastR.c);if(D(R.l,lastR.l)||D(R.s,lastR.s))heard=performance.now();for(const q in BTN){const z=D(R.btn[BTN[q]],lastR.btn[BTN[q]]);if(z)M.tap[q]=(M.tap[q]||0)+z}for(const q in ENC){if(D(R.t[ENC[q]],lastR.t[ENC[q]]))M.turned.add(q);if(D(R.h[ENC[q]],lastR.h[ENC[q]]))M.ht.add(q)}}lastR=R;
+ held.clear();for(let k=0;k<27;k++)if(Math.floor(keys/2**k)%2)held.add(k);kids();KEY.forEach((k,q)=>k.classList.toggle('lit',Math.floor(lit/2**q)%2===1));
+ Object.assign(S,{v,x,pg,k:lit,door:dr===127||menu&&dr===2&&!it().les?(dr===127?-1:dr):dr,env:held.size?.8:0,lfo:Math.sin(performance.now()/1000*6.2832*.1*120**((v[16]||0)/100)),sc:null});hist.push(S.lfo);if(hist.length>90)hist.shift();
+ if(TC){const q=JSON.stringify(v);if(q!==TC.q){TC.q=q;for(let k=0;k<27;k++)TC.x.c_set(k,v[k]);const u8=new Uint8Array(TC.x.memory.buffer);S.tx=[];for(let k=0;k<27;k++){let p=TC.x.c_text(k),t='';while(u8[p])t+=String.fromCharCode(u8[p++]);S.tx.push(t)}}}
+ if(first||od!==S.door||om!==x[53])where();if(op!==pg||first)hint();if(first){fresh();t00=performance.now()}
+ if(dr!==127&&!(menu&&dr===2&&!it().les))check()}
+function ports(){const pick=m=>{const a=[...m.values()].filter(p=>p.state==='connected'&&!/through/i.test(p.name||''));return a.find(p=>/BOP|FM-?1|M-?VAVE/i.test(p.name||''))||a[0]||null};const i=pick(mid.inputs);mo=pick(mid.outputs);if(i!==mi){if(mi)mi.onmidimessage=null;mi=i;lastR=null;if(i)i.onmidimessage=e=>report(e.data)}asked=performance.now();
+ if(!mi||!mo){if(live){live=false}$('ust').innerHTML='<b>I can’t see your synth.</b> Check it’s switched on and the cable carries data. It’ll connect by itself when it’s plugged in. Until then, tap each step when you’ve done it.'}}
+async function cable(){const u=$('ust');u.textContent='If Chrome asks about MIDI devices, tap Allow.';try{if(!mid){mid=await navigator.requestMIDIAccess({sysex:true});mid.onstatechange=ports;setInterval(poll,90);if(!TC){const c=new Core(()=>{});await c.load(Uint8Array.from(atob(WASM),c=>c.charCodeAt(0)).buffer);TC=c}}ports()}catch(e){u.innerHTML='<b>Chrome blocked the connection.</b> Allow MIDI devices in the site settings, by the address bar, then try again. You can still tap each step yourself.'}}
+function poll(){if(!real||!mo||document.hidden)return;try{mo.send(REQ)}catch(e){}const t=performance.now();if(live&&t-lastAt>2500){live=false;lastR=null;where()}
+ if(!live&&asked&&t-asked>2000&&t-lastAt>2000){asked=0;$('ust').innerHTML='<b>Your synth is plugged in, but its BOP-1 can’t report what you do.</b> It needs the companion version. Until then, tap each step when you’ve done it.'}}
+$('ucon').onclick=cable;
+$('where').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset.r==='1';if(q===real)return;real=q;live=false;lastR=null;try{localStorage.bopReal=q?'1':'0'}catch(e){}if(on){send({t:'keys',m:0});if(real)send({t:'quiet'})}start(cur)};
+const still=()=>{if(real||!on)sx.drawImage(STILL[it().d],0,0,240,240)};STILL.forEach(i=>i.onload=still);
+let st0=0;try{st0=Math.min(L.length-1,+localStorage.bopAt||0)}catch(e){}
+ready=true;start(st0);draw();window.bopS=()=>S;window.bopIt=()=>it();
+}
+</script></body></html>

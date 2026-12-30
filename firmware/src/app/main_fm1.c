@@ -276,6 +276,12 @@ static void dev_sysex(void)
         return;
     }
 #endif
+    case 0x20: {                                    /* the companion's: what the player has done (companion.c) */
+        static uint8_t r[CO_MAX];
+        ota_frame_done();
+        ota_wire_send(r, (uint32_t)companion_report(r));
+        return;
+    }
     default: break;
     }
     ota_frame_done();

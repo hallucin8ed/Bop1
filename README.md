@@ -1,5 +1,9 @@
 # BOP-1 for the M-VAVE FM-1
 
+> **A modified copy (2026-12-30).** This is [devrvega's BOP-1](https://github.com/devrvega/BOP-1) 1.0.0 with a read-only
+> USB report and a companion lesson page added (`firmware/src/app/companion.c`, `web/companion`). For the official
+> BOP-1, go to the original. The links and badges below are the original's.
+
 [![Build and test](https://github.com/devrvega/BOP-1/actions/workflows/build.yml/badge.svg)](https://github.com/devrvega/BOP-1/actions/workflows/build.yml)
 [![Latest release](https://img.shields.io/github/v/release/devrvega/BOP-1?label=release)](https://github.com/devrvega/BOP-1/releases/latest)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)

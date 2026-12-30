@@ -114,8 +114,11 @@ static void itoa_u(uint32_t v, char *b)
         *b++ = t[--n];
     *b = 0;
 }
+static uint8_t co_kept;                          /* things kept, for the companion's report */
 static void overlay(int ov, int arg, uint32_t ms)
 {
+    if (ov == OV_KEPT)
+        co_kept = (uint8_t)((co_kept + 1u) & 0x7Fu);
     ui.ov = (uint8_t)ov;
     ui.ov_arg = (uint8_t)arg;
     ui.ov_t = plat_ms();
@@ -579,6 +582,8 @@ static void midi_in(void)
     }
 }
 
+#include "companion.c"
+
 /* ------------------------------------------------------------------ input --- */
 static void wake(void)                            /* a touch: lit again (after the sleep timer, its time again) */
 {
@@ -610,6 +615,7 @@ static void input(void)
         if (btn & m) {
             ui.btn_used &= ~m;
             ui.down_t[i] = now;
+            co.btn[i]++;
             wake();
             if (i == B_PLAY && !ui.gu && !ui.home && ui.door != D_GAMES) {   /* PLAY acts at once */
                 en_play(!en_playing);
@@ -679,8 +685,15 @@ static void input(void)
     for (i = 0; i < NKEYS; i++)
         if (ch >> i & 1u) {
             int down = (keys >> i & 1u) != 0, w = white_of((int)i);
-            if (down)
+            if (down) {
                 wake();
+                if (w < 0)
+                    co.sht++;
+                else
+                    co.lng++;
+                if (w >= 0 && (co.lit >> i & 1u))
+                    co.caught++;
+            }
             if (ui.gu) {
                 if (down)
                     gu_key((int)i);
@@ -719,6 +732,9 @@ static void input(void)
             continue;
         wake();
         ui.act_t = ui.turn_t = now;
+        co.turn[i]++;
+        if (keys)
+            co.held[i]++;
         ui.btn_used |= btn;
         ui.help = 0;
         if (ui.gu)
@@ -769,6 +785,7 @@ static void leds(void)
     }
     plat_glow(glob.lights == 0);
     plat_play_red(en_recording);
+    co.lit = k | dk;
     plat_leds_dim(db, dk);
     plat_leds(b, k);
 }
